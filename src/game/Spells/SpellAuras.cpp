@@ -1784,8 +1784,12 @@ void Aura::HandleAuraDummy(bool apply, bool Real)
                         caster->CastSpell(target, 11828, true, caster->ToPlayer()->GetItemByGuid(GetCastItemGuid()), this);
                 break;
             case 12479:                                     // Hex of Jammal'an
-                if (target)
-                    target->CastSpell(target, 12480, true, nullptr, this);
+                // the caster applies the hex and its charm effect (the target casting it on itself charmed nobody)
+                if (Unit* caster = GetCaster())
+                {
+                    caster->CastSpell(target, 12480, true, nullptr, this);
+                    caster->CastSpell(target, 12483, true, nullptr, this);
+                }
                 return;
             case 12774:                                     // (DND) Belnistrasz Idol Shutdown Visual
             {
@@ -7271,8 +7275,9 @@ void SpellAuraHolder::HandleCastOnAuraRemoval() const
         case 24002:
         case 24003:
         {
+            // Tranquilizing Poison (ZG, Razzashi Serpent): the poisoned target falls asleep, not the serpent
             if (mode == AURA_REMOVE_BY_EXPIRE)
-                uiTriggeredSpell = 24004;        // Tranquilizing Poison (ZG, Razzashi Serpent)
+                GetTarget()->CastSpell(GetTarget(), 24004, true);
             break;
         }
         default:
