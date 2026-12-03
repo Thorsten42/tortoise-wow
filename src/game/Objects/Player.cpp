@@ -6615,7 +6615,7 @@ void Player::HandleBaseModValue(BaseModGroup modGroup, BaseModType modType, floa
 
 float Player::GetBaseModValue(BaseModGroup modGroup, BaseModType modType) const
 {
-    if (modGroup >= BASEMOD_END || modType > MOD_END)
+    if (modGroup >= BASEMOD_END || modType >= MOD_END)
     {
         sLog.outError("trial to access nonexistent BaseModGroup or wrong BaseModType!");
         return 0.0f;
@@ -16570,7 +16570,12 @@ void Player::SendQuestUpdateAddItem(Quest const* pQuest, uint32 item_idx, uint32
     // Update player field and fire UNIT_QUEST_LOG_CHANGED for self
     uint16 slot = FindQuestSlot(pQuest->GetQuestId());
     if (slot < MAX_QUEST_LOG_SIZE)
-        SetQuestSlotCounter(slot + pQuest->GetReqCreatureOrGOcount(), uint8(item_idx), uint8(current + count));
+    {
+        // item counters are stored after the creature or GO counters within the same quest slot
+        uint8 counterIdx = uint8(item_idx + pQuest->GetReqCreatureOrGOcount());
+        if (counterIdx < QUEST_OBJECTIVES_COUNT)
+            SetQuestSlotCounter(slot, counterIdx, uint8(current + count));
+    }
 }
 
 void Player::SendQuestUpdateAddCreatureOrGo(Quest const* pQuest, ObjectGuid guid, uint32 creatureOrGO_idx, uint32 count)
@@ -17066,6 +17071,17 @@ bool Player::LoadFromDB(ObjectGuid guid, SqlQueryHolder *holder)
 
     // update items with duration and realtime
     UpdateItemDuration(time_diff, true);
+
+    // After quests and inventory loaded: force update on quest item counters.
+    // Fixes cases when quest status data was not correctly saved during the last session (crash, db connection lost, etc)
+    for (auto& data : mQuestStatus)
+    {
+        if (data.second.m_status != QUEST_STATUS_INCOMPLETE && data.second.m_status != QUEST_STATUS_COMPLETE)
+            continue;
+
+        if (Quest const* quest = sObjectMgr.GetQuestTemplate(data.first))
+            AdjustQuestReqItemCount(quest, data.second);
+    }
 
     if (!m_taxi.LoadTaxiDestinationsFromString(taxi_nodes, GetTeam()))
     {

@@ -1471,6 +1471,7 @@ class Player final: public Unit
         QuestSet m_timedquests;
 
         ObjectGuid m_dividerGuid;
+        uint32 m_dividerQuestId = 0;
         uint32 m_ingametime;
         QuestStatusMap mQuestStatus;
         void AdjustQuestReqItemCount(Quest const* pQuest, QuestStatusData& questStatusData);
@@ -1585,9 +1586,11 @@ class Player final: public Unit
         void SendQuestUpdateAddItem(Quest const* pQuest, uint32 item_idx, uint32 current, uint32 count);
         void SendQuestUpdateAddCreatureOrGo(Quest const* pQuest, ObjectGuid guid, uint32 creatureOrGO_idx, uint32 count);
 
+        // player who shared a quest with us, and which quest (0 = unknown, e.g. set by bot code)
         ObjectGuid GetDividerGuid() const { return m_dividerGuid; }
-        void SetDividerGuid(ObjectGuid guid) { m_dividerGuid = guid; }
-        void ClearDividerGuid() { m_dividerGuid.Clear(); }
+        uint32 GetDividerQuestId() const { return m_dividerQuestId; }
+        void SetDividerGuid(ObjectGuid guid, uint32 questId = 0) { m_dividerGuid = guid; m_dividerQuestId = guid ? questId : 0; }
+        void ClearDividerGuid() { m_dividerGuid.Clear(); m_dividerQuestId = 0; }
 
         uint32 GetInGameTime() const { return m_ingametime; }
         void SetInGameTime(uint32 time) { m_ingametime = time; }

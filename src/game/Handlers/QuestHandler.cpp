@@ -36,6 +36,10 @@
 #include "LuaEngine.h"
 #endif
 
+
+// how far a shared quest may be accepted from the player who shared it (VMaNGOS 20273354e)
+static constexpr float QUEST_SHARE_DISTANCE = 14.0f;
+
 void WorldSession::HandleQuestgiverStatusQueryOpcode(WorldPacket & recv_data)
 {
     ObjectGuid guid;
@@ -152,9 +156,29 @@ void WorldSession::HandleQuestgiverAcceptQuestOpcode(WorldPacket & recv_data)
             return;
         }
 
-        if (Player *pPlayer = ObjectAccessor::FindPlayer(_player->GetDividerGuid()))
+        if (_player->GetDividerGuid())
         {
-            pPlayer->SendPushToPartyResponse(_player, QUEST_PARTY_MSG_ACCEPT_QUEST);
+            // only the quest that was actually shared counts as an answer to the share
+            if (!_player->GetDividerQuestId() || _player->GetDividerQuestId() == qInfo->GetQuestId())
+            {
+                Player* sharer = _player->GetMap()->GetPlayer(_player->GetDividerGuid());
+                if (!sharer)
+                {
+                    _player->PlayerTalkClass->CloseGossip();
+                    _player->ClearDividerGuid();
+                    return;
+                }
+
+                if (_player->GetDistance(sharer) > QUEST_SHARE_DISTANCE)
+                {
+                    _player->PlayerTalkClass->CloseGossip();
+                    _player->ClearDividerGuid();
+                    sharer->SendPushToPartyResponse(_player, QUEST_PARTY_MSG_TOO_FAR);
+                    return;
+                }
+
+                sharer->SendPushToPartyResponse(_player, QUEST_PARTY_MSG_ACCEPT_QUEST);
+            }
             _player->ClearDividerGuid();
         }
 
@@ -175,7 +199,7 @@ void WorldSession::HandleQuestgiverAcceptQuestOpcode(WorldPacket & recv_data)
 
                         if (pPlayer->CanTakeQuest(qInfo, true))
                         {
-                            pPlayer->SetDividerGuid(_player->GetObjectGuid());
+                            pPlayer->SetDividerGuid(_player->GetObjectGuid(), qInfo->GetQuestId());
 
                             //need confirmation that any gossip window will close
                             pPlayer->PlayerTalkClass->CloseGossip();
@@ -199,6 +223,7 @@ void WorldSession::HandleQuestgiverAcceptQuestOpcode(WorldPacket & recv_data)
     }
 
     _player->PlayerTalkClass->CloseGossip();
+    _player->ClearDividerGuid();
 }
 
 void WorldSession::HandleQuestgiverQueryQuestOpcode(WorldPacket & recv_data)
@@ -550,10 +575,19 @@ void WorldSession::HandleQuestConfirmAccept(WorldPacket& recv_data)
         if (!pQuest->HasQuestFlag(QUEST_FLAGS_PARTY_ACCEPT))
             return;
 
+        if (!_player->GetDividerGuid())
+            return;
+
+        if (_player->GetDividerQuestId() && _player->GetDividerQuestId() != quest)
+            return;
+
         Player* pOriginalPlayer = ObjectAccessor::FindPlayer(_player->GetDividerGuid());
 
         if (!pOriginalPlayer)
+        {
+            _player->ClearDividerGuid();
             return;
+        }
 
         if (pQuest->IsAllowedInRaid())
         {
@@ -669,7 +703,7 @@ void WorldSession::HandlePushQuestToParty(WorldPacket& recvPacket)
                 }
 
                 pPlayer->PlayerTalkClass->SendQuestGiverQuestDetails(pQuest, _player->GetObjectGuid(), true);
-                pPlayer->SetDividerGuid(_player->GetObjectGuid());
+                pPlayer->SetDividerGuid(_player->GetObjectGuid(), questId);
             }
         }
     }
@@ -683,14 +717,18 @@ void WorldSession::HandleQuestPushResult(WorldPacket& recvPacket)
 
     DEBUG_LOG("WORLD: Received MSG_QUEST_PUSH_RESULT");
 
+    if (!_player->GetDividerGuid())
+        return;
+
     if (Player *pPlayer = ObjectAccessor::FindPlayer(_player->GetDividerGuid()))
     {
         WorldPacket data(MSG_QUEST_PUSH_RESULT, (8 + 1));
         data << _player->GetObjectGuid();
         data << uint8(msg);                             // enum QuestShareMessages
         pPlayer->GetSession()->SendPacket(&data);
-        _player->ClearDividerGuid();
     }
+
+    _player->ClearDividerGuid();
 }
 
 /**
