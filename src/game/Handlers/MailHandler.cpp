@@ -161,7 +161,8 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
         return;
     }
 
-    WorldSession::AsyncMailSendRequest* req = new WorldSession::AsyncMailSendRequest();
+    // owned here until it is handed to the async callback, so a malformed packet cannot leak it
+    std::unique_ptr<WorldSession::AsyncMailSendRequest> req = std::make_unique<WorldSession::AsyncMailSendRequest>();
     req->accountId = GetAccountId();
     req->senderGuid = GetMasterPlayer()->GetObjectGuid();
     recv_data >> req->receiverName;
@@ -185,13 +186,11 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
     // packet read complete, now do check
     if (req->subject.size() > 64)
     {
-        delete req;
         return;
     }
 
     if (req->body.size() > 500)
     {
-        delete req;
         return;
     }
 
@@ -199,7 +198,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
     if (req->COD > 100000000)
     {
         ProcessAnticheatAction("PassiveAnticheat", "Attempt to send more than 10000g COD mail", CHEAT_ACTION_INFO_LOG);
-        delete req;
         return;
     }
 
@@ -212,14 +210,12 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
     {
         if (!req->itemGuid.IsEmpty() || req->money)
         {
-            delete req;
             return;
         }
     }
 
     if (req->receiverName.empty())
     {
-        delete req;
         return;
     }
 
@@ -233,7 +229,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
         DETAIL_LOG("%s is sending mail to %s (GUID: nonexistent!) with subject %s and body %s includes %u items, %u copper and %u COD copper with unk1 = %u, unk2 = %u",
                    pl->GetGuidStr().c_str(), req->receiverName.c_str(), req->subject.c_str(), req->body.c_str(), req->itemGuid ? 1 : 0, req->money, req->COD, unk1, unk2);
         SendMailResult(0, MAIL_SEND, MAIL_ERR_RECIPIENT_NOT_FOUND);
-        delete req;
         return;
     }
 
@@ -243,7 +238,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
     if (pl->GetObjectGuid() == req->receiver)
     {
         SendMailResult(0, MAIL_SEND, MAIL_ERR_CANNOT_SEND_TO_SELF);
-        delete req;
         return;
     }
 
@@ -254,7 +248,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
     {
         SendMailResult(0, MAIL_SEND, MAIL_ERR_DISABLED_FOR_TRIAL_ACC);
         GetPlayer()->GetSession()->SendNotification("Hardcore characters can use mail, but with no attachments.");
-        delete req;
         return;
     }
 
@@ -265,7 +258,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
         WorldPacket data;
         ChatHandler::BuildChatPacket(data, CHAT_MSG_SYSTEM, "Sending mail prevented. You might be a victim of a scam addon. Please use a different mail subject!");
         SendPacket(&data);
-        delete req;
         return;
     }
 
@@ -280,7 +272,6 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
             {
                 SendMailResult(0, MAIL_SEND, MAIL_ERR_RECIPIENT_NOT_FOUND);
                 GetPlayer()->GetSession()->SendNotification("Hardcore characters can not receive attachments and gold in mail.");
-                delete req;
                 return;
             }
         }
@@ -289,7 +280,7 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
         ASSERT(receiverMasterPlayer);
         req->rcTeam = receiverMasterPlayer->GetTeam();
         req->mailsCount = receiverMasterPlayer->GetMailSize();
-        req->Callback(nullptr);
+        req.release()->Callback(nullptr);       // Callback deletes the request
     }
     else
     {
@@ -305,14 +296,15 @@ void WorldSession::HandleSendMail(WorldPacket& recv_data)
             {
                 SendMailResult(0, MAIL_SEND, MAIL_ERR_RECIPIENT_NOT_FOUND);
                 GetPlayer()->GetSession()->SendNotification("Hardcore characters can not receive attachments and gold in mail.");
-                delete req;
                 return;
             }
         }
 
         req->rcTeam = sObjectMgr.GetPlayerTeamByGUID(req->receiver);
         // Unsafe query: can modify items, accesses online players ...
-        CharacterDatabase.AsyncPQueryUnsafe(req, &WorldSession::AsyncMailSendRequest::Callback, "SELECT COUNT(*) FROM `mail` WHERE `receiver` = '%u' AND isDeleted = 0", req->receiver.GetCounter());
+        uint32 const receiverLow = req->receiver.GetCounter();
+        // the query callback takes ownership and deletes the request
+        CharacterDatabase.AsyncPQueryUnsafe(req.release(), &WorldSession::AsyncMailSendRequest::Callback, "SELECT COUNT(*) FROM `mail` WHERE `receiver` = '%u' AND isDeleted = 0", receiverLow);
     }
 }
 
@@ -839,6 +831,13 @@ void WorldSession::HandleMailTakeMoney(WorldPacket& recv_data)
 
     Mail* m = pl->GetMail(mailId);
     if (!m || m->state == MAIL_STATE_DELETED || m->deliver_time > time(nullptr))
+    {
+        SendMailResult(mailId, MAIL_MONEY_TAKEN, MAIL_ERR_INTERNAL_ERROR);
+        return;
+    }
+
+    // prevent losing money due to reaching gold cap
+    if (int64(loadedPlayer->GetMoney()) + int64(m->money) > int64(MAX_MONEY_AMOUNT))
     {
         SendMailResult(mailId, MAIL_MONEY_TAKEN, MAIL_ERR_INTERNAL_ERROR);
         return;
