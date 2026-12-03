@@ -2250,6 +2250,7 @@ void Spell::EffectSummon(SpellEffectIndex eff_idx)
     spawnCreature->InitializeDefaultName();
     spawnCreature->AIM_Initialize();
     spawnCreature->InitPetCreateSpells();
+    spawnCreature->UpdateAllStats();                        // create spells can change stats
     spawnCreature->SetHealth(spawnCreature->GetMaxHealth());
     spawnCreature->SetPower(POWER_MANA, spawnCreature->GetMaxPower(POWER_MANA));
 
@@ -2336,8 +2337,9 @@ void Spell::EffectDispel(SpellEffectIndex eff_idx)
                     {
                         if (CharmInfo *charm = unitTarget->GetCharmInfo())
                             if (FactionTemplateEntry const* ft = charm->GetOriginalFactionTemplate())
-                                if (ft->IsFriendlyTo(*m_caster->GetFactionTemplateEntry()))
-                                    priority_dispel = dispel_list.size();
+                                if (FactionTemplateEntry const* casterFaction = m_caster->GetFactionTemplateEntry())
+                                    if (ft->IsFriendlyTo(*casterFaction))
+                                        priority_dispel = dispel_list.size();
                     }
                     else if (positive == friendly)
                         continue;
@@ -3126,6 +3128,7 @@ ObjectGuid Unit::EffectSummonPet(uint32 spellId, uint32 petEntry, uint32 petLeve
 
     NewSummon->InitStatsForLevel(petLevel, this);
     NewSummon->InitPetCreateSpells();
+    NewSummon->UpdateAllStats();                            // create spells can change stats
 
     if (NewSummon->getPetType() == SUMMON_PET)
     {

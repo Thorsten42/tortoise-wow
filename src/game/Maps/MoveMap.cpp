@@ -174,7 +174,12 @@ bool MMapManager::loadMap(uint32 mapId, int32 x, int32 y)
     }
 
     unsigned char* data = (unsigned char*)dtAlloc(fileHeader.size, DT_ALLOC_PERM);
-    MANGOS_ASSERT(data);
+    if (!data)
+    {
+        sLog.outError("MMAP:loadMap: Failed to allocate %u bytes for mmap %03u%02i%02i.mmtile", fileHeader.size, mapId, x, y);
+        fclose(file);
+        return false;
+    }
 
     size_t result = fread(data, fileHeader.size, 1, file);
     if (!result)
@@ -385,7 +390,12 @@ bool MMapManager::loadGameObject(uint32 displayId)
         return false;
     }
     unsigned char* data = (unsigned char*)dtAlloc(fileHeader.size, DT_ALLOC_PERM);
-    MANGOS_ASSERT(data);
+    if (!data)
+    {
+        sLog.outError("MMAP:loadGameObject: Failed to allocate %u bytes for mmap %s", fileHeader.size, fileName);
+        fclose(file);
+        return false;
+    }
 
     size_t result = fread(data, fileHeader.size, 1, file);
     if (!result)
