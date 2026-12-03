@@ -354,7 +354,7 @@ void WorldSession::HandleGroupSetLeaderOpcode(WorldPacket & recv_data)
     Player *player = sObjectMgr.GetPlayer(guid);
 
     /** error handling **/
-    if (!player || !group->IsLeader(GetPlayer()->GetObjectGuid()) || player->GetGroup() != group)
+    if (!player || player == GetPlayer() || !group->IsLeader(GetPlayer()->GetObjectGuid()) || player->GetGroup() != group)
         return;
     /********************/
 
@@ -405,6 +405,18 @@ void WorldSession::HandleLootMethodOpcode(WorldPacket & recv_data)
     if (!group->IsLeader(GetPlayer()->GetObjectGuid()))
         return;
     /********************/
+
+    if (lootMethod == MASTER_LOOT)
+    {
+        // the master looter must be a member of the group
+        if (!group->IsMember(lootMaster))
+            return;
+    }
+    else
+    {
+        // cannot have loot master in other loot methods
+        lootMaster.Clear();
+    }
 
     // everything is fine, do it
     group->SetLootMethod((LootMethod)lootMethod);

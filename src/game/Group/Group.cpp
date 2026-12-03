@@ -958,6 +958,9 @@ bool Group::CountRollVote(ObjectGuid const& playerGUID, Rolls::iterator& rollI, 
     if (itr == roll->playerVote.end())
         return true;                                        // result used for need iterator ++, so avoid for end of list
 
+    if (itr->second != ROLL_NOT_EMITED_YET)
+        return false;                                       // player already rolled for this loot
+
     if (roll->getLoot())
         if (roll->getLoot()->items.empty())
             return false;
@@ -1215,6 +1218,9 @@ void Group::CountTheRoll(Rolls::iterator& rollI)
                         CheckSoulboundException(player, *item, newItem, roll->lootedTargetGUID.IsCreature() ? player->GetMap()->GetCreature(roll->lootedTargetGUID) : nullptr, roll->lootedTargetGUID.IsGameObject());
                         player->OnReceivedItem(newItem);
                     }
+                    // release the loot once the last item is rolled away, so the corpse or chest does not stay open and empty
+                    if (roll->getLoot()->isLooted())
+                        player->GetSession()->DoLootRelease(roll->lootedTargetGUID);
                 }
                 else
                 {
@@ -1285,6 +1291,9 @@ void Group::CountTheRoll(Rolls::iterator& rollI)
                         CheckSoulboundException(player, *item, newItem, roll->lootedTargetGUID.IsCreature() ? player->GetMap()->GetCreature(roll->lootedTargetGUID) : nullptr, roll->lootedTargetGUID.IsGameObject());
                         player->OnReceivedItem(newItem);
                     }
+                    // release the loot once the last item is rolled away, so the corpse or chest does not stay open and empty
+                    if (roll->getLoot()->isLooted())
+                        player->GetSession()->DoLootRelease(roll->lootedTargetGUID);
                 }
                 else
                 {
@@ -1715,6 +1724,10 @@ void Group::_setLeader(ObjectGuid guid)
     if (slot == m_memberSlots.end())
         return;
 
+    // promoting the current leader again would move the group's binds onto themselves
+    if (guid == m_leaderGuid)
+        return;
+
     if (!isBGGroup())
     {
         uint32 slot_lowguid = slot->guid.GetCounter();
@@ -1742,6 +1755,20 @@ void Group::_setLeader(ObjectGuid guid)
             {
                 if (itr->second.perm)
                 {
+                    itr->second.state->RemoveGroup(this);
+                    m_boundInstances.erase(itr++);
+                }
+                else if (player->GetBoundInstance(itr->first))
+                {
+                    // The new leader already has a personal save for this map, so drop the group's
+                    // save; the old leader keeps it personally. Otherwise the old leader could relog
+                    // into the new leader's instance at their old position (VMaNGOS 827ea0765).
+                    if (Player* pOldLeader = sObjectMgr.GetPlayer(m_leaderGuid))
+                        if (!pOldLeader->GetBoundInstance(itr->first))
+                            pOldLeader->BindToInstance(itr->second.state, itr->second.perm, false);
+
+                    CharacterDatabase.PExecute("DELETE FROM group_instance WHERE leaderGuid = '%u' AND instance = '%u'",
+                                               leader_lowguid, itr->second.state->GetInstanceId());
                     itr->second.state->RemoveGroup(this);
                     m_boundInstances.erase(itr++);
                 }
