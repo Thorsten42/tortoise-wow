@@ -39,7 +39,6 @@
 
 #include <memory>
 
-#define MAX_SPELL_ID 60000
 
 // For Plainsrunning hackfixes:
 
