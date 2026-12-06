@@ -29,7 +29,7 @@ a683100fc	2020-02-16	0.74	partly present	Update gameobject template data. (#370)
 bae709fdf	2020-02-21	0.00	missing	Name unknown field in who list packet.
 019a961bb	2020-02-21	0.07	missing	Add initial support for 1.6.1 client.
 b868fef01	2020-02-22	0.22	partly present	Add knockback chat command and other misc changes.
-f6371ac4f	2020-02-23	0.00	missing	Fix crash with Infernal pet.
+f6371ac4f	2020-02-23	0.00	not ported: the faulty code is not in Tortoise	Fix crash with Infernal pet.
 3d5a3cecb	2020-02-24	0.67	partly present	Fix jumping to other targets with Mind Vision.
 f40633491	2020-02-26	0.53	partly present	Fix several problems with battlegrounds before 1.7.
 d34b44c47	2020-02-27	0.45	partly present	Fix non existing gameobject type crashes on old clients.
@@ -730,7 +730,7 @@ ef28ae8c0	2023-05-15	0.79	partly present	Rename and implement spell attributes e
 e4ad13ff7	2023-05-18	0.20	missing	Replace hardcoded numbers with spell attribute name (#1891)
 902233e09	2023-05-18	0.00	missing	Fix variable name conflict in CheckCast (#1892)
 fdbf40b59	2023-05-18	0.08	missing	Small refactor of Player::_ApplyItemBonuses (#1894)
-3d8a13bca	2023-05-20	0.00	missing	Fix crash with Blade Flurry.
+3d8a13bca	2023-05-20	0.00	not ported: Blade Flurry is not hardcoded in Tortoise	Fix crash with Blade Flurry.
 8f883d991	2023-05-20	0.00	missing	Try to prevent crash on login with Continents.Instantciate enabled.
 9d56ba44e	2023-05-21	0.00	missing	Fix wrong use of hitnormal in GetWalkHitPosition (#1896)
 d9c7357a4	2023-05-22	0.14	missing	Some minor refactors (#1898)
@@ -766,7 +766,7 @@ e3bfb32f4	2023-06-26	0.08	missing	Make battlebots activate nearby areatriggers.
 a04f6b82c	2023-07-12	0.33	partly present	Fix crash on malformed warden packet.
 5520ea204	2023-07-14	0.00	missing	Allowed physical abilities to use weapon skill (#1983)
 df946fb68	2023-07-15	0.17	missing	Fix more weapon skill interactions.
-fe1699bf1	2023-07-25	0.00	missing	Fix crash with blink at map edge (#2087)
+fe1699bf1	2023-07-25	0.00	not ported: already present	Fix crash with blink at map edge (#2087)
 4835f619d	2023-07-27	0.35	partly present	Add cyclic movement generator.
 6306d2366	2023-07-28	0.00	missing	Implement waypoint sub path.
 b9b4c7013	2023-07-29	0.48	partly present	Replace some lists with vectors.
@@ -804,7 +804,7 @@ ebb3f2641	2023-10-06	0.00	missing	Implement SPELL_ATTR_EX_NO_AUTOCAST_AI for cha
 d8db25a9b	2023-10-07	0.00	missing	Correct SMSG_ITEM_ENCHANT_TIME_UPDATE structure before 1.11.0.
 12908fc8f	2023-10-08	0.00	missing	Fix account data types in older versions.
 2513bc3db	2023-10-11	0.50	partly present	Update two packets.
-bf8d6ad13	2023-10-12	0.00	missing	Fix deadlock error with account data tables.
+bf8d6ad13	2023-10-12	0.00	not ported: Tortoise has no account_data tables	Fix deadlock error with account data tables.
 e3fe9462a	2023-10-17	0.53	partly present	Process chat packets on separate threads.
 380a8b8f9	2023-10-17	0.38	partly present	Don't check skills for known languages.
 6187d4503	2023-10-17	0.00	missing	Fix use after free with gm commands.
@@ -934,7 +934,7 @@ b54d3e7b5	2024-02-21	0.75	partly present	Make 4 Horsemen summon far away victim.
 29a47bd21	2024-02-26	0.20	missing	Remove statue type from totems. (#2522)
 a2fd274a6	2024-03-01	0.00	missing	Only melee abilities trigger weapon procs and damage shields.
 57b5800f1	2024-03-01	0.00	missing	Always show honor maintenance message.
-34f232881	2024-03-02	0.25	partly present	Fix crash with Mutating Injection.
+34f232881	2024-03-02	0.25	not ported: Grobbulus is scripted differently	Fix crash with Mutating Injection.
 fa09f08ff	2024-03-04	0.10	missing	Implement combat reach based pathing for chase and charge (#2386)
 b88271366	2024-03-09	0.17	missing	Minor code cleanup in World.cpp (#2543)
 89e918e81	2024-03-10	0.00	missing	Add separate log file for scripts.
@@ -985,7 +985,7 @@ e617f8987	2024-04-23	0.33	partly present	Don't generate threat from Feed Pet.
 965a5a850	2024-04-23	0.50	partly present	Don't store player pointers in ZoneScript.
 48129a59c	2024-04-24	0.67	partly present	Fix many startup errors.
 52fcf37fa	2024-04-25	0.00	missing	Improvements to Stitches script.
-f90b7a63b	2024-04-27	0.00	missing	Fix cancelling auras exploit (#2598)
+f90b7a63b	2024-04-27	0.00	not ported: already present (equivalent code)	Fix cancelling auras exploit (#2598)
 c29351982	2024-04-28	0.50	partly present	Some changes to combat related flags.
 f94b3b4c8	2024-04-30	0.75	partly present	Pet should stop moving while channeling.
 5db821111	2024-04-30	0.00	missing	Fix casts being interrupted on unroot.
@@ -1134,7 +1134,7 @@ d21ab7786	2024-12-27	0.00	missing	Why is this needed???
 f5f4f6d31	2025-01-13	0.00	missing	Try to fix linux build.
 d572db3ed	2025-01-13	0.00	missing	Fix guid overflow check in PlayerDump.
 84d20cadd	2025-01-13	0.00	missing	Add consistency to capitalization of Emote field.
-033b4dca0	2025-01-17	0.00	missing	Opening chests should not alert sapped mobs.
+033b4dca0	2025-01-17	0.00	ported	Opening chests should not alert sapped mobs.
 3fe5e234a	2025-01-17	0.00	missing	Fix some crit chance issues.
 7ce75e84d	2025-01-17	0.00	missing	Fix confusing naming of unit states.
 9f460230f	2025-01-19	0.11	missing	Prevent disarming target with no main hand weapon.
@@ -1183,7 +1183,7 @@ e0966fcaa	2025-03-01	0.33	partly present	Creature totems should not despawn when
 666371ac3	2025-03-03	0.00	ported	Fix crash in WaypointMovementGenerator. (#2938)
 01f42090d	2025-03-04	0.00	missing	Add missing Silithus PvP Event texts.
 9c12b3afe	2025-03-05	0.21	partly present	Add more spell scripts for class spells.
-8dc3d4541	2025-03-08	0.43	partly present	Add missing 5 min respawn timer after opening chest (#2951)
+8dc3d4541	2025-03-08	0.43	ported	Add missing 5 min respawn timer after opening chest (#2951)
 75a777819	2025-03-10	0.03	missing	Update scripts to use broadcast_text
 dca192782	2025-03-10	0.00	missing	Add enums and update hardcoded script texts
 bcd225ffa	2025-03-10	0.00	missing	Prevent casting melee spells on far away units.
@@ -1242,7 +1242,7 @@ c53391ecf	2025-04-28	0.00	missing	Fixes for last commit.
 9789ec61d	2025-04-29	0.00	missing	Self cast spells shouldn't miss.
 eb4351fdb	2025-04-29	0.50	partly present	Rework ignore caster and target restrictions attribute.
 f1857ed6a	2025-04-29	0.00	missing	Remove obsolete check.
-57c09afa7	2025-04-29	0.00	missing	Fix creatures being immune to spells that bypass immunities.
+57c09afa7	2025-04-29	0.00	not ported: removes boss immunity hacks, class balance	Fix creatures being immune to spells that bypass immunities.
 f01cfd866	2025-05-06	0.53	partly present	Implement Beastmaster mode.
 883a35de2	2025-05-06	0.67	partly present	Name some world enables flags.
 7fd712a72	2025-05-07	0.33	partly present	Fix Dismiss Pet not decreasing happiness.
@@ -1293,16 +1293,16 @@ c6a72dda4	2025-06-13	0.50	partly present	Cleanup GrobbulusData enum.
 e6261c29a	2025-06-14	0.00	missing	Start session counter from 1.
 85449de94	2025-06-14	0.00	missing	Rename Transport to ShipTransport.
 1e7c07965	2025-06-15	0.00	missing	Prevent division by zero in Dynamic Object LoS checks (#3070)
-b58d6a1f7	2025-06-16	0.00	missing	Fix a deadlock when boarding transports.
+b58d6a1f7	2025-06-16	0.00	not ported: Tortoise has no transport mutex	Fix a deadlock when boarding transports.
 f30fdd47c	2025-06-24	0.00	missing	Update Script Texts (#3075)
 c42b0526f	2025-07-05	0.04	missing	Check string size in guild packets and name some unknowns.
-963be40a6	2025-07-12	0.00	missing	Guard cell object guids behind mutex.
+963be40a6	2025-07-12	0.00	ported	Guard cell object guids behind mutex.
 645ed83fc	2025-07-12	0.00	missing	Change some ordered maps and sets into unordered.
 dfdc28088	2025-07-12	0.00	ported	Fix recursion in quest drop code.
-961832a32	2025-07-13	0.29	partly present	Fix respawn exploit with Whitemane and Mograine.
+961832a32	2025-07-13	0.29	ported	Fix respawn exploit with Whitemane and Mograine.
 777976c62	2025-07-17	0.13	missing	Add command to view guild log.
 92a943bc2	2025-07-17	0.23	partly present	Improvements to Ragnaros script.
-0a85bfe70	2025-07-18	0.00	missing	Improve cell and map object guid guards.
+0a85bfe70	2025-07-18	0.00	ported	Improve cell and map object guid guards.
 f401a67a0	2025-07-18	0.08	missing	Fix Power Word Shield not applying Weakened Soul in older patches.
 552dbef4e	2025-07-24	0.00	missing	Optimize iterating threat list in scripts.
 49f63fb97	2025-07-24	0.00	missing	Prevent battlebots from chasing targets in stealth (#3095)
@@ -1354,10 +1354,10 @@ fab77e1a3	2025-11-25	0.00	missing	Define and implement missing player field byte
 5e066ecf8	2025-11-25	0.00	missing	Implement usage of SMSG_OPEN_CONTAINER.
 b32798d89	2025-11-26	0.08	missing	Fix crash when scourge invasion is enabled.
 995ec6eaa	2025-11-26	0.00	missing	Fix crash when trading stackable items to bots.
-2ba8c25a7	2025-12-06	0.31	partly present	Treasure chests opening aggro rework.
-81d9bceb5	2025-12-14	0.48	partly present	Fixes for Razorgore fight.
+2ba8c25a7	2025-12-06	0.31	not ported: large rework of code Turtle changed	Treasure chests opening aggro rework.
+81d9bceb5	2025-12-14	0.48	not ported: large rework of code Turtle changed	Fixes for Razorgore fight.
 377121d8b	2025-12-14	0.56	partly present	Allow interrupting channeling creatures on damage (#1817)
-7ae72b32e	2025-12-17	0.07	missing	Prevent blinking through closed doors.
+7ae72b32e	2025-12-17	0.07	not ported: large rework of code Turtle changed	Prevent blinking through closed doors.
 963ef7a15	2025-12-18	0.00	missing	Negative damage bonus field should be signed (#3160)
 835b41754	2025-12-17	0.00	missing	Remove nullptr check from distance functions.
 654eb1f8e	2025-12-17	0.00	missing	Do not treat positive spell hit as attack.
@@ -1367,13 +1367,13 @@ c39bb441b	2025-12-18	0.00	missing	Use only valid appearances for bots.
 cc5080ef6	2025-12-18	0.22	partly present	Move precast and triggered spells to scripts.
 cef010edf	2025-12-18	0.11	missing	Move Cannibalize and Wolfshead Helm Energy to spell scripts (#3164)
 d725babd1	2025-12-19	0.38	partly present	Move some CheckCast cases spell scripts.
-2ab471ee3	2025-12-19	0.00	missing	Creature aoe should put you in combat for 5 seconds.
+2ab471ee3	2025-12-19	0.00	not ported: code differs	Creature aoe should put you in combat for 5 seconds.
 526dbe45e	2025-12-22	0.17	missing	Fix Sapphiron bones not being visible when entering his lair (#3167)
 b9be669ee	2025-12-22	0.76	partly present	Fix problems spotted by code analysis. (#3171)
 9d0a0b69d	2025-12-23	0.08	missing	Implement Nefarians AoE version of Shadow Flame (#3170)
 829f0e31f	2025-12-23	0.50	partly present	Fix build with new ACE versions.
 a28be5959	2025-12-23	0.08	missing	Allow using Riposte on targets without weapons.
-f9686f443	2025-12-29	0.00	missing	Fix iterator invalidation in loot notification functions (#3181)
+f9686f443	2025-12-29	0.00	not ported: PlayersLooting is a std::set here, the old code is valid	Fix iterator invalidation in loot notification functions (#3181)
 6633dbb9d	2025-12-29	0.00	missing	Rename SendPlaySpellVisual for clarity.
 725423b9e	2025-12-31	0.22	partly present	Convert Nefarian class call logic to spell scripts. (#3180)
 d37c40601	2025-12-31	0.09	missing	Update some variable and function names to match naming style.
@@ -1386,14 +1386,14 @@ d37c40601	2025-12-31	0.09	missing	Update some variable and function names to mat
 46337ee28	2026-01-04	0.29	partly present	Add spell cones table.
 2148fbf39	2026-01-04	0.00	missing	Fix degrees shown in error message.
 f669c5038	2026-01-05	0.24	partly present	Convert more spells to aura scripts. (#3193)
-8d5055238	2026-01-09	0.00	missing	Fix creatures getting an attack in before Sap applies.
+8d5055238	2026-01-09	0.00	not ported: Tortoise has no batching function	Fix creatures getting an attack in before Sap applies.
 2254f8579	2026-01-09	0.21	partly present	Add spell script for Combustion.
 28818aabd	2026-01-09	0.02	missing	Replace ACE with native IO implementation  (#2740)
 0be4616ef	2026-01-09	0.00	missing	Make base32 functions safer and fix some crashes. (#3195)
 2816bde4e	2026-01-09	0.00	missing	Improvements for extraction tools (vmap/mmap) (#3192)
 e3047563d	2026-01-12	0.67	partly present	Add missing effect index checks in aura scripts (#3196)
 82edaee41	2026-01-13	0.17	missing	Fix players using OpenGL getting kicked (#3202)
-29fb21c57	2026-01-31	0.00	missing	Fix unit underwater pathing (#3209)
+29fb21c57	2026-01-31	0.00	not ported: code differs	Fix unit underwater pathing (#3209)
 98a38d27c	2026-02-04	0.00	missing	Remove transforms on script taxi calls (#3217)
 33ead32a3	2026-02-08	0.00	missing	Fix wand dmg incorrectly affected by Curse of Weakness (#3221)
 bbc08de86	2026-02-14	0.00	missing	fix(IO/Network): Dangling context switch causing socket not to fully close (#3224)
@@ -1463,11 +1463,11 @@ fd26ff8bb	2026-04-17	0.75	partly present	Fix 1.4.2 build and remove fake runmode
 401af7c4a	2026-04-19	0.06	missing	Do not invalidate quest template pointers on reload.
 767c09d53	2026-04-19	0.17	missing	Fix some signed unsigned mismatch warnings.
 404789e1b	2026-04-21	0.64	partly present	Translate some French comments to English (#3367)
-6da41d495	2026-04-22	0.00	missing	Reject oversized auth packets to prevent heap buffer overflow (#3374)
+6da41d495	2026-04-22	0.00	not ported: Tortoise sizes the buffer from the packet and terminates it	Reject oversized auth packets to prevent heap buffer overflow (#3374)
 865a6aa14	2026-04-23	0.00	missing	Use a macro to selectively enable nodiscard.
 78113d8a7	2026-04-23	0.00	missing	Fix case where nodiscard does not exist.
 3fb7d6295	2026-04-24	0.00	missing	Fix Intimidating Shout skipping the main target. (#3378)
-e876cbab3	2026-04-27	0.03	missing	Harden realmd against crashes and password brute force attempts (#3377)
+e876cbab3	2026-04-27	0.03	not ported: large realmd rewrite (brute-force throttling)	Harden realmd against crashes and password brute force attempts (#3377)
 fcd56677b	2026-04-27	0.00	missing	Remove non-functional PostgreSQL files.  (#3381)
 20fd7fdca	2026-04-29	0.50	partly present	Grey quests should not give less reputation loss.
 c83238ffe	2026-04-29	0.44	partly present	Remove usage of deprecated OpenSSL functions (#3385)
@@ -1502,8 +1502,8 @@ ef0b5bcb5	2026-05-20	0.00	missing	Fix usage of IsDead field in AttackStop.
 10c97613e	2026-05-22	0.00	missing	Update G3DLite (#3410)
 98419f0e8	2026-05-22	0.00	missing	Fix swapping non empty bags.
 4ee66d9e1	2026-05-23	0.01	missing	Add packet classes for spell packets. (#3414)
-2add4aa2e	2026-05-23	0.00	missing	Fix pet cooldowns not being saved and sent properly.
-c02ddcffa	2026-05-25	0.00	missing	Fixes for Blink.
+2add4aa2e	2026-05-23	0.00	not ported: old cooldown system	Fix pet cooldowns not being saved and sent properly.
+c02ddcffa	2026-05-25	0.00	not ported: large rework of code Turtle changed	Fixes for Blink.
 cd3605e53	2026-05-25	0.77	partly present	Fall back to distance to center check in interaction distance check if no bounds defined (#3425)
 bf57d4f2c	2026-05-27	0.08	missing	Fix startup errors when max level is set below 60.
 5d67ee574	2026-05-29	0.25	partly present	Fix wand hit calculation to use the Wands skill. (#3439)
@@ -1512,10 +1512,10 @@ fdefcafeb	2026-06-07	0.10	missing	Implement Volume Caching (#3447)
 ad73645fb	2026-06-09	0.00	missing	Add missing header files (#3452)
 81a93b1ef	2026-06-09	0.03	missing	Convert even more loose SMSG_ into well defined packet classes (#3450)
 981cfc4c4	2026-06-09	0.05	missing	Correct gameobject data based on 1.12 wdb files. (#3454)
-165377484	2026-06-12	0.14	missing	Correct Revive Pet and Call Pet behavior. (#3456)
+165377484	2026-06-12	0.14	not ported: pet behaviour, Turtle changed pets	Correct Revive Pet and Call Pet behavior. (#3456)
 9af1aa706	2026-06-19	0.50	partly present	Correct gameobject data based on 1.8 wdb files.
 cd6004c73	2026-06-29	0.00	missing	"Revert ""Add missing header files (#3452)"""
-8be68dadc	2026-06-29	0.00	missing	Remove duplicate Gordok Tribute chests.
+8be68dadc	2026-06-29	0.00	not ported: large rework of code Turtle changed (Gordok tribute)	Remove duplicate Gordok Tribute chests.
 b40576ba5	2026-06-30	0.14	missing	Breath of Fire should have a chance to trigger.
 5d92ec02a	2026-07-03	0.00	missing	Improve dynamic tree for movement (#3463)
 bae871a66	2026-07-03	0.19	missing	Individual raid instance reset timers before patch 1.9
@@ -1531,7 +1531,7 @@ d8a163621	2026-07-11	0.17	missing	Fix dodge per agility rates.
 a6755e42a	2026-07-13	0.00	missing	Fix lost wakeup race in WorldSocket send queue
 b57309a3d	2026-07-13	0.06	missing	Fix target of target missing after create update
 e3fff0aef	2026-07-17	0.00	missing	Remove offline players from BG queue (#3489)
-d2a9e2c6d	2026-07-17	0.44	partly present	Fix stabling for dismissed and dead pets. (#3488)
+d2a9e2c6d	2026-07-17	0.44	not ported: pet behaviour, Turtle changed pets	Fix stabling for dismissed and dead pets. (#3488)
 46d789256	2026-07-17	0.00	missing	GetHeightStatic: Add a delta to Z before choosing vmap height over map height (#3487)
 1468bbe02	2026-07-19	0.00	missing	Fix output for loading instance custom encounters. (#3496)
 12c737967	2026-07-19	0.40	partly present	Allow multiple Nefarius's Corruption accepters per scepter run (#3504)
@@ -1559,7 +1559,7 @@ a10102850	2026-08-08	0.00	ported	Fix quest log corruption in SendQuestUpdateAddI
 a72bb440e	2026-08-10	0.00	missing	Cleanup orphaned rows in character db on maintenance day.
 d92328256	2026-08-11	0.00	missing	Move injured friendly heals from EventAI to spell list.
 b78b6c3ae	2026-08-13	0.00	missing	Fix Phasing Stealth triggering in combat.
-9839bd2e2	2026-08-13	0.00	missing	Creatures should flee in a random direction.
+9839bd2e2	2026-08-13	0.00	ported	Creatures should flee in a random direction.
 1246926c8	2026-08-13	0.23	partly present	Add script for Raze during Shadoweaver quest.
 aafe6f01a	2026-08-13	0.00	missing	Rename character db cleanup options and disable removal of group and guild rows.
 cd473e858	2026-08-13	0.00	missing	Don't log movement packets when anticheat is disabled.
@@ -1571,7 +1571,7 @@ bf5c2271c	2026-08-14	0.00	missing	Warden: Fix max size of string hash check.
 18e37d1fe	2026-08-14	0.11	missing	Store separate copy of creature groups per map.
 dcc98337f	2026-08-17	0.00	missing	Fix Scholomance Occultist HP not carrying over on Dark Shade transform. (#3531)
 0e0317b72	2026-08-18	0.35	partly present	Correct creature static flags based on 1.8 wdb files.
-19a77eb11	2026-08-19	0.37	partly present	Fix BWL Suppression Devices.
+19a77eb11	2026-08-19	0.37	not ported: large rework of code Turtle changed	Fix BWL Suppression Devices.
 5c577a93e	2026-08-20	0.01	missing	Regenerate update fields to fix offset in comments.
 e5f2bc264	2026-08-20	0.00	missing	Make sure names stay consistent across versions.
 5a30f330f	2026-08-21	0.00	missing	Prevent visual bug on older clients where mobs appear to teleport (#3533)
@@ -1595,8 +1595,8 @@ ef7b84552	2026-09-04	0.00	missing	Change follow angle for escorts.
 7b601d1c4	2026-09-05	0.00	missing	Corrections to IsVendorItemValid, (#3554)
 13b49dc36	2026-09-06	0.00	missing	Implement blood spurt hitinfo and name debug fields.
 84f1bbccd	2026-09-06	0.55	partly present	Small changes to Formulas.h (#3556)
-ed2da0582	2026-09-07	0.00	missing	Fix memory leaks of spell mods and aura scripts.
-5887d67fe	2026-09-07	0.33	partly present	Fix memory leak of hardcoded events in GameEventMgr.
+ed2da0582	2026-09-07	0.00	ported	Fix memory leaks of spell mods and aura scripts.
+5887d67fe	2026-09-07	0.33	not ported: leak only at shutdown	Fix memory leak of hardcoded events in GameEventMgr.
 ba8639e28	2026-09-07	0.00	missing	Fix Scourge Invasion zone invasions never being retried after a failed load.
 24db7802e	2026-09-07	0.25	partly present	Fix Scourge Invasion world state, attack timer and event teardown.
 ff7073f84	2026-09-08	0.00	missing	Name unknown HitInfo flags based on sniff data.
@@ -1626,7 +1626,7 @@ ec0e9ebc8	2026-09-15	0.00	missing	Move DestroyObject out of Misc and next to the
 d0c3a62be	2026-10-20	0.00	missing	Fix orientation bug in SPELL_EFFECT_TELEPORT_UNITS_FACE_CASTER. (#3573)
 4c51bb778	2026-10-20	0.00	ported	Dont allow multiple loot rolls for the same player (#3574)
 a9fa07aab	2026-10-21	0.00	missing	Add fishing to secondary skills of custom profession npc (#3575)
-a87eb41ea	2026-10-25	0.00	missing	Fix realmd crash when TOTP security info is empty.
+a87eb41ea	2026-10-25	0.00	not ported: Tortoise's TOTP branch is a stub	Fix realmd crash when TOTP security info is empty.
 8af2ddc59	2026-10-26	0.00	missing	Remove extra space in function name. (#3581)
 d9173eca3	2026-10-26	0.00	missing	Block character names with three or more consecutive identical characters.
 9b7fb4dfd	2026-10-28	0.00	missing	Replace new with make_shared in auth socket.
@@ -1634,12 +1634,12 @@ d9173eca3	2026-10-26	0.00	missing	Block character names with three or more conse
 6105bd44e	2026-11-03	0.00	missing	Execute client started instant casts right away.
 70a0faecc	2026-11-03	0.00	missing	Fix auto repeat spells after previous commit.
 6bd08b92c	2026-11-03	0.00	missing	Fix melee spells too.
-3c66e9056	2026-11-03	0.00	missing	Auth: Apply ban and IP lock checks on reconnect.
+3c66e9056	2026-11-03	0.00	ported	Auth: Apply ban and IP lock checks on reconnect.
 ec14c62bd	2026-11-03	0.00	missing	Auth: Do not send a second result code for an IP-locked account.
 fd0921cdc	2026-11-03	0.00	missing	Auth: Fetch the ban state in the logon challenge account query.
 ceda147ab	2026-11-03	0.00	missing	Auth: Hash the SRP6 numbers at the width the client uses.
 838fd19d5	2026-11-03	0.00	missing	Auth: Hash the reconnect proof numbers at the width the client uses.
 27c801879	2026-11-03	0.00	missing	Auth: Use the 40 bytes of the session key K on the world side too.
-fa66075c2	2026-11-03	0.33	partly present	WorldSocket: Validate session key length in HandleAuthSession.
+fa66075c2	2026-11-03	0.33	not ported: empty keys are already rejected; a length check could reject valid keys	WorldSocket: Validate session key length in HandleAuthSession.
 72988428c	2026-11-04	0.07	missing	Add command to learn all class spells from quests.
 bf08db1c2	2026-11-06	0.00	missing	Player: Clear what still names a character when it is deleted.

@@ -45,29 +45,33 @@ World migrations after the split: 1,652.
 | | Count |
 | --- | --- |
 | Already in Tortoise | 413 |
-| Missing, Turtle never changed the rows | **866** |
-| Turtle changed the rows | 179 |
-| No clear signal | 194 |
-| **Ported in this branch** | **91** (60 + 31 from "no clear signal") |
-| Tried, but not ported (Turtle changed rows, IDs differ, schema differs; reason in the TSV) | 48 |
+| **Ported in this branch** | **433** |
+| Checked, not ported (reason in the TSV) | 627 |
+| Open: Turtle changed the rows | 179 |
 
-Open, among the 866 "missing, Turtle never changed the rows", by category:
+Ported, by category: creature AI / scripts 178, spawns / waypoints / pools 60,
+quests 43, vendors / trainers / gossip 33, creature / object templates 27,
+texts / locales 23, spells 22, loot 17, other and untestable 30.
 
-| Category | Open |
+Not ported, by reason:
+
+| Reason | Count |
 | --- | --- |
-| Spawns / waypoints / pools | 376 |
-| Creature AI / scripts | 226 |
-| Vendors / trainers / gossip | 46 |
-| Quests | 33 |
-| Spells | 33 |
-| Creature / object templates (stats, flags) | 32 |
-| Loot | 20 |
-| Texts / locales | 19 |
-| Other | 14 |
+| Gathering nodes (herbs, ore, fishing); see below | 224 |
+| Schema differs: columns or tables Tortoise lacks (`build_min`, static flags, `display_scale`, …) | 200 |
+| Turtle changed these rows | 64 |
+| Replaces spawns Turtle already has under the same GUIDs | 32 |
+| Spawn GUID differs | 30 |
+| No effect here (already applied or not applicable) | 29 |
+| Only affects older patches | 13 |
+| Nothing left after filtering | 11 |
+| The checker could not rewrite it (worth a manual look) | 8 |
+| Needs scripts, script types or references Tortoise lacks, or flag meanings differ | 11 |
+| Deletes templates or pools Turtle still uses, or other single cases | 7 |
 
 Core commits after the split that contain code: 2,238. About 594 of them are
-present. In `core_commits.tsv`: 1,039 missing, 584 partly present, 21 ported in
-this branch.
+present. In `core_commits.tsv`: 1,014 missing, 575 partly present, 29 ported in
+this branch, 26 checked and not ported (reason in the TSV).
 
 ## How the ported DB fixes were checked
 
@@ -82,12 +86,44 @@ applied only if both of these held:
   with the same meaning.
 
 Script target types were translated to Tortoise's enum, which VMaNGOS renumbered
-in 2025. Patch-specific rows were resolved to the 1.12 state. In large
-migrations, single creatures or quests that Turtle had changed were left out,
-and each update file lists them. Three fixes needed their C++ part too: Urok
-Enforcers, Hex of Jammal'an, Razzashi Serpent. The update files are
-`sql/database_updates/world/20261203120000_world.sql`, `…120100…` and
-`…200000…`.
+in 2025. Patch-specific rows were resolved to the 1.12 state. Changes to
+`flags_extra` after VMaNGOS renumbered it (2024), spell `customFlags` bits that
+mean something else here, and script names Tortoise has no C++ script for were
+rejected. In large migrations, single creatures or quests that Turtle had
+changed were left out, and each update file lists them.
+
+On top of that, the assembled update files were checked as a whole:
+
+- **Gathering nodes are left to Turtle.** Turtle imported part of VMaNGOS's herb
+  and ore rework under the same GUIDs and keeps its own node layout and pools.
+  The later VMaNGOS node migrations (respawns, "Add Missing …", pooling per
+  zone) only fit VMaNGOS's own state: replayed here they would have deleted
+  about 12,000 nodes without replacing them.
+- A spawn migration that deletes spawns but whose new spawns already exist in
+  Turtle is left out. Spawns Turtle deleted on purpose are not re-added.
+- The files were applied to a fresh copy, together and each on its own, and
+  checked for new orphans (spawns without template, pool members without pool,
+  waypoints, addons, links and event spawns without spawn). Migrations that
+  would leave orphans were left out: they delete content VMaNGOS considers
+  custom but Turtle still uses (Faerlina creature 533004, the Edge of Madness
+  objects, the Un'Goro power crystal pools). Naxxramas as a transport was left
+  out too.
+
+Net effect on spawns: 3 creatures and 1 gameobject fewer (VMaNGOS corrections),
+83 new pools, about 7,500 new waypoints.
+
+Three earlier fixes needed their C++ part too: Urok Enforcers, Hex of Jammal'an,
+Razzashi Serpent.
+
+The update files in `sql/database_updates/world/`:
+
+| File | Content | Can be dropped alone |
+| --- | --- | --- |
+| `20261203120000_world.sql`, `…120100…`, `…200000…` | First round (91 migrations) | no |
+| `20261206120000_world.sql` | Creature AI, scripts, quests, gossip, vendors, loot (225 migrations) | no |
+| `20261206120100_world.sql` | Spawns, waypoints, pools (59) | yes |
+| `20261206120200_world.sql` | Balance-relevant template and spell data: attack speeds, gold drops, levels, factions, threat (40) | yes |
+| `20261206120300_world.sql` | Translations (27) | yes |
 
 ## TODO
 
@@ -103,30 +139,28 @@ Done in this branch:
 - [x] crashes: 2f1c62680, 666371ac3, d46341929, 2977b229a, 8ab331a9e, Ouro null
   check as in 150d3d7b9
 - [x] realmd server proof padding: 206a481a2
+- [x] realmd: ban and IP lock checks on reconnect: 3c66e9056
+- [x] crashes and races: cell guid guards while loading grids: 963be40a6, 0a85bfe70
+- [x] memory leaks of spell mods and aura scripts: ed2da0582
+- [x] Whitemane and Mograine respawn exploit: 961832a32
+- [x] chests: no aggro from sapped mobs (033b4dca0), respawn 5 min after a
+  partial loot (8dc3d4541)
+- [x] creatures flee in a random direction: 9839bd2e2
 
-Still open, worth doing first:
-- [ ] realmd hardening: 6da41d495 (oversized auth packets, heap overflow),
-  e876cbab3 (crashes, password brute force), a87eb41ea, 3c66e9056 (ban and IP
-  lock on reconnect), fa66075c2 (session key length)
-- [ ] crashes and deadlocks: b58d6a1f7 (transport boarding), 963be40a6 and
-  0a85bfe70 (cell guid guards), f9686f443 (loot iterator), f6371ac4f
-  (Infernal), 3d8a13bca (Blade Flurry), 34f232881 (Mutating Injection),
-  fe1699bf1 (blink at map edge), bf8d6ad13 (account data deadlock)
-- [ ] memory leaks: ed2da0582, 5887d67fe
-- [ ] exploits: f90b7a63b (cancelling auras), 961832a32 (Whitemane and
-  Mograine respawn)
-- [ ] pets: 2add4aa2e (cooldowns not saved), d2a9e2c6d (stabling), 165377484
-  (Revive Pet and Call Pet)
+Checked and not ported (details in `core_commits.tsv`): 6da41d495, a87eb41ea,
+fa66075c2 (Tortoise is not affected), e876cbab3 (large realmd rewrite),
+b58d6a1f7, f9686f443, f6371ac4f, 3d8a13bca, fe1699bf1, f90b7a63b (not affected
+or already present), 34f232881, bf8d6ad13, 5887d67fe, 2add4aa2e, d2a9e2c6d,
+165377484, 2ab471ee3, 29fb21c57, 8d5055238, 57c09afa7, and the large reworks
+7ae72b32e/c02ddcffa (blink), 2ba8c25a7 (chest aggro), 81d9bceb5 (Razorgore),
+19a77eb11 (BWL suppression devices), 8be68dadc (Gordok tribute).
 
-Creature and world behaviour (check against Turtle changes first):
-- [ ] chests: 033b4dca0 (opening a chest alerts sapped mobs), 2ba8c25a7 (chest
-  aggro rework), 8dc3d4541 (5 min respawn after opening)
-- [ ] blink: 7ae72b32e and c02ddcffa (through closed doors)
-- [ ] creatures: 2ab471ee3 (AoE combat timer), 9839bd2e2 (flee direction),
-  57c09afa7 (immunities), 8d5055238 (attack before Sap), 29fb21c57 (underwater
-  pathing)
-- [ ] encounters: 81d9bceb5 (Razorgore), 19a77eb11 (BWL suppression devices),
-  8be68dadc (Gordok tribute; core and DB together)
+Still open:
+- [ ] e876cbab3: realmd brute-force throttling, if the server is ever reachable
+  from outside the SSH tunnel
+- [ ] the rest of `core_commits.tsv` (1,014 missing, 575 partly present); most
+  are older-patch support, refactors, or class mechanics that would clash with
+  Turtle's 1.18 class changes
 
 Probably not worth porting:
 - support for older clients and patch progression (1.2–1.11 behaviour),
@@ -138,25 +172,11 @@ Probably not worth porting:
 
 ### World database
 
-Filter `db_migrations.tsv` on `port_status = open`, together with
-`analysis = missing, Turtle never changed the rows`.
-
-- [ ] **Creature AI / scripts (226 open):** the same kind as the Moonkins.
-  Next to run through the same checks. Some need core features Tortoise lacks
-  (new script commands, spell-list target types).
-- [ ] **Quests, vendors, trainers, gossip, loot (~100 open):** run through the
-  same checks.
-- [ ] **Creature templates, spells (~65 open):** check against Turtle balance
-  first. Many are sniff-based stat corrections, such as attack speeds, damage
-  and gold drops, that shift difficulty and economy.
-- [ ] **Spawns / waypoints / pools (376 open):** cannot be applied as they are.
-  - In 2020 VMaNGOS renumbered its creature GUIDs above 300,000.
-  - Turtle added about 50k spawns of its own, many in the GUID range VMaNGOS
-    later used.
-  - They need a zone-by-zone remap that matches spawns by entry and position
-    and assigns free GUIDs.
-- [ ] **"Turtle changed the rows" (179):** only worth a look where the Turtle
-  change looks accidental.
-- [ ] **"No clear signal" (122 open):** most are schema changes, older-patch
-  data, Warden, locales, or features Tortoise's core lacks (static flags, class
-  level stats, spawn spells, spell scripts).
+- [ ] **"Turtle changed the rows" (179 open):** only worth a look where the
+  Turtle change looks accidental.
+- [ ] **Schema differences (200):** these need the matching core feature first
+  (static flags, `display_scale`, spell lists by build, creature class level
+  stats, …). Filter `db_migrations.tsv` on `schema differs`.
+- [ ] **Tool limitation (8):** the checker could not rewrite these; a manual
+  look may port them.
+- Gathering nodes (224) are left to Turtle on purpose.
