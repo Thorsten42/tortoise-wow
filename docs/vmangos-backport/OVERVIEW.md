@@ -45,19 +45,20 @@ World migrations after the split: 1,652.
 | | Count |
 | --- | --- |
 | Already in Tortoise | 413 |
-| **Ported in this branch** | **433** |
-| Checked, not ported (reason in the TSV) | 627 |
+| **Ported in this branch** | **389** |
+| Checked, not ported (reason in the TSV) | 671 |
 | Open: Turtle changed the rows | 179 |
 
-Ported, by category: creature AI / scripts 178, spawns / waypoints / pools 60,
-quests 43, vendors / trainers / gossip 33, creature / object templates 27,
-texts / locales 23, spells 22, loot 17, other and untestable 30.
+Ported, by category: creature AI / scripts 147, spawns / waypoints / pools 59,
+quests 42, vendors / trainers / gossip 27, creature / object templates 26,
+texts / locales 23, spells 19, loot 17, other and untestable 29.
 
 Not ported, by reason:
 
 | Reason | Count |
 | --- | --- |
 | Gathering nodes (herbs, ore, fishing); see below | 224 |
+| Reverted after the startup-log check (`20261206120400`); see below | 44 |
 | Schema differs: columns or tables Tortoise lacks (`build_min`, static flags, `display_scale`, …) | 200 |
 | Turtle changed these rows | 64 |
 | Replaces spawns Turtle already has under the same GUIDs | 32 |
@@ -109,8 +110,41 @@ On top of that, the assembled update files were checked as a whole:
   objects, the Un'Goro power crystal pools). Naxxramas as a transport was left
   out too.
 
-Net effect on spawns: 3 creatures and 1 gameobject fewer (VMaNGOS corrections),
-83 new pools, about 7,500 new waypoints.
+Finally, the world server was started on copies of the database before and
+after the update files, and the two startup logs were compared. That showed what
+the row checks missed, and `20261206120400_world.sql` repairs it:
+
+- VMaNGOS moved many NPCs and objects from C++ scripts to database scripts
+  (Magmadar, Gandling, the Alterac Valley commanders, the escort quests of Mist
+  and Corporal Keeshan, the Heart of Hakkar and Stormwind "The Attack!" events,
+  Archaedas, the Atal'ai statues, …). Tortoise still runs them in C++, so those
+  migrations are reverted whole, as are migrations that assign C++ scripts
+  Tortoise lacks. Switching `generic_spell_ai` to creature spell lists is kept:
+  Tortoise's default AI reads spell lists.
+- Migrations that use VMaNGOS's cyclic movement generator, remove the custom
+  creatures 988001–988006 Turtle still uses, gate behaviour on condition type 24
+  (patch in VMaNGOS, content phase in Tortoise, so yetis would always flee), or
+  reference conditions, scripts and gossip menus the port left out are reverted
+  whole (rogue trainer and Love is in the Air gossip, starting-area graveyards,
+  trainer flags, quest 7961, Darkreaver, …). A missing condition is not
+  harmless: the core ignores it, and the gated option or event becomes
+  unconditional.
+- 34 scripts started by `SCRIPT_COMMAND_START_SCRIPT` were ported into
+  `event_scripts`, where VMaNGOS kept them in 2020; they now sit in
+  `generic_scripts`, where Tortoise (and VMaNGOS today) reads them.
+- Single rows are restored where only part of a large migration was wrong
+  (broadcast text chat types, the Cat Figurine and another object turned into
+  chests without loot, a condition and a waypoint script Turtle content uses).
+
+Reverting a migration restores every row it touched to the state before
+`20261206120000`, which also undoes later backported changes to those rows.
+After the repair, the startup log shows no new errors compared with the database
+before the update; what remains is warnings VMaNGOS logs too (waypoint paths
+started by scripts, threat and proc notes, unused leftover rows).
+`tools/startup_compare.md` in `vmangos_backport/` describes the setup.
+
+Net effect on spawns, after the repair: 2 creatures and 1 gameobject fewer
+(VMaNGOS corrections), 83 new pools, about 7,300 new waypoints.
 
 Three earlier fixes needed their C++ part too: Urok Enforcers, Hex of Jammal'an,
 Razzashi Serpent.
@@ -124,6 +158,7 @@ The update files in `sql/database_updates/world/`:
 | `20261206120100_world.sql` | Spawns, waypoints, pools (59) | yes |
 | `20261206120200_world.sql` | Balance-relevant template and spell data: attack speeds, gold drops, levels, factions, threat (40) | yes |
 | `20261206120300_world.sql` | Translations (27) | yes |
+| `20261206120400_world.sql` | Repair after the startup-log check (44 migrations reverted, scripts moved to `generic_scripts`, single rows) | no, unless all four above are dropped |
 
 ## TODO
 

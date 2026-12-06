@@ -63,7 +63,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20200512010310	d092ac0ef	missing, Turtle never changed the rows	creature AI / scripts	ported	Fix soulbound items before 1.7 and misc db changes.
 20200512181415	49b731dbb	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: the checker could not rewrite it (tool limitation, worth a manual look)	Move some item reputation requirements to vendor conditions.
 20200513143813	4a42ee4a6	missing, Turtle never changed the rows	creature AI / scripts	ported	Add missing texts for Opus.
-20200513154757	56ee93f39	missing, Turtle never changed the rows	creature AI / scripts	ported	New script for Taskmaster Fizzule.
+20200513154757	56ee93f39	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_taskmaster_fizzule)	New script for Taskmaster Fizzule.
 20200513162919	70dab7ba6	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: schema differs	Correct gossips for Ironforge Engineering trainers.
 20200513173208	bcf515426	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs	Move some RFD scripts to database.
 20200514000044	6293b1193	no clear signal	unknown (nothing testable)	not ported: no effect here (already applied or not applicable)	Removed TBC and WotLK spirit healers (#542)
@@ -143,7 +143,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20200729174533	c7b1c2dbc	missing, Turtle never changed the rows	creature AI / scripts	ported	Update Blackrock Orcs in Redridge (#732)
 20200802184811	c4647124e	no clear signal	unknown (nothing testable)	not ported: only affects older patches	Add old spawn for Rashona Straglash (#742)
 20200802210659	6cafb2bdb	missing, Turtle never changed the rows	creature AI / scripts	ported	Add waypoints to Badlands npcs (#743)
-20200804104542	f46191590	missing, Turtle never changed the rows	creature AI / scripts	ported	New script for quest Mana Surges.
+20200804104542	f46191590	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_tabetha)	New script for quest Mana Surges.
 20200806141150	8577a737b	missing, Turtle never changed the rows	quests	ported	Corrections to quests Watcher Callahan and Four-legged Menaces.
 20200806163419	9c1e19f81	Turtle changed the rows (probably deliberate)	creature / object templates	open	Fix a few GameObject templates.
 20200807012348	e8b603fe2	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Update Naxxramas scripts to use broadcast text ids (#758)
@@ -164,7 +164,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20201002171825	46da82281	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Spawn the dark portal area. (#808)
 20201005212100	4ba6a87d1	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (table structure change)	Add more missing gossip menus.
 20201009001929	42886928c	no clear signal	unknown (nothing testable)	not ported: only affects older patches	Fix Spirit of Aquementas patch. (#817)
-20201010150010	f0cd647c0	missing, Turtle never changed the rows	creature AI / scripts	ported	Update abilities of faction leaders (#819)
+20201010150010	f0cd647c0	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script boss_magni_bronzebeard)	Update abilities of faction leaders (#819)
 20201010150923	c748b6558	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column emote missing)	Misc database fixes (#820)
 20201011013419	a8e612445	missing, Turtle never changed the rows	spells	ported	Prevent Theldren Trigger from aggroing.
 20201011015838	f89105bac	missing, Turtle never changed the rows	creature AI / scripts	ported	Switch locations of chapters 5 and 7 of Draconic for Dummies.
@@ -180,7 +180,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20201110095519	f71d080e5	missing, Turtle never changed the rows	creature AI / scripts	not ported: spawn GUID differs	Add Emotes to Silverwing Elite (#855)
 20201112163104	e085523ad	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Implement proper gameobject interaction distance checks.
 20201112164347	954267ec7	missing, Turtle never changed the rows	creature / object templates	ported	Add Disease Cloud aura to Wickerman Guardian.
-20201114193734	9dd5f9748	missing, Turtle never changed the rows	creature AI / scripts	ported	New script for quest Ulag the Cleaver.
+20201114193734	9dd5f9748	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script go_mausoleum_trigger)	New script for quest Ulag the Cleaver.
 20201116030815	39960c4fc	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column build_min missing)	New script for quest Vorsha the Lasher.
 20201117160515	1499327d1	Turtle changed the rows (probably deliberate)	spawns / waypoints / pools	open	Add missing Rich Thorium Vein spawns.
 20201118174855	5a5772454	no clear signal	unknown (nothing testable)	not ported: schema differs (column missing)	Correct scale of cats and dogs in Arathi Basin.
@@ -196,9 +196,9 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20201211155325	c1db8e8f6	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Fix multiple small db issues.
 20201212230737	f37b44390	missing, Turtle never changed the rows	spawns / waypoints / pools	ported	Fix position of Scarlet Warrior spawned underground.
 20201213111050	63614973b	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: Turtle changed these rows	Removed Sagefish Swarm from Ratchet spawn pools (#905)
-20201214183413	88955825f	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Misc small fixes.
+20201214183413	88955825f	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script quartermaster_zigris)	Misc small fixes.
 20201215291449	72bfa1ba8	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Use broadcast texts ids for quest Counterattack script (#940)
-20201216203835	b5fa1a3e3	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Respawn Caer Darrow (#909)
+20201216203835	b5fa1a3e3	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (conditions use creature guids Turtle does not have)	Respawn Caer Darrow (#909)
 20201217150400	6369bb5ac	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Update Wailing Caverns scripts to use Broadcast Texts (#910)
 20201218222207	06cea6823	missing, Turtle never changed the rows	quests	not ported: only affects older patches	Disable quests from WoW Beta (#911)
 20201221160630	313fbfed0	missing, Turtle never changed the rows	creature AI / scripts	ported	Add OOC script for Pilot Stonegear (#916)
@@ -215,10 +215,10 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20210108174134	2fbbfa087	missing, Turtle never changed the rows	quests	ported	Update Quest Chain 1070 (#983)
 20210110171501	225abd017	missing, Turtle never changed the rows	other	ported	Fix Tome of Divinity Quest Chains.
 20210111181621	913df1edf	Turtle changed the rows (probably deliberate)	quests	open	Fix Brood of Nozdormu Quest Chains (#993)
-20210112130153	376e77112	missing, Turtle never changed the rows	creature AI / scripts	ported	Remove hardcoded script for Razormane Stalker.
+20210112130153	376e77112	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_razormane_stalker)	Remove hardcoded script for Razormane Stalker.
 20210112133917	84a0a885f	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: Turtle changed these rows	Set some Escort NPCs as active objects. (#994)
 20210113090439	fcb909a16	missing, Turtle never changed the rows	quests	ported	Fix Childrens Week Quest Chains (#995)
-20210115202724	1b7ecdd3b	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	New script for Darkmaster Gandling.
+20210115202724	1b7ecdd3b	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script boss_darkmaster_gandling)	New script for Darkmaster Gandling.
 20210115211604	26b665f11	missing, Turtle never changed the rows	spawns / waypoints / pools	ported (parts Turtle changed left out)	Use auras for winter veil hats.
 20210115214210	3d5affed1	Turtle changed the rows (probably deliberate)	creature / object templates	open	Add missing critters used by unobtainable items.
 20210117211419	79688e2c6	Turtle changed the rows (probably deliberate)	quests	open	Fix objective for quest Scarab Shells pre 1.3 (#1005)
@@ -279,7 +279,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20210501105521	b2625407f	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Use broadcast texts in STV fishing tournament script. (#1177)
 20210506015537	69cf22f8b	Turtle changed the rows (probably deliberate)	quests	open	Add missing reward text for deprecated quest The New Horde. (#1187)
 20210508035133	b96a47ce7	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Small improvements for Tooga's Quest escort (#1189)
-20210510125413	dd8843cc2	missing, Turtle never changed the rows	creature AI / scripts	ported	Reworked Norgannon events and removed wrong spawns. (#1190)
+20210510125413	dd8843cc2	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_lore_keeper_of_norgannon)	Reworked Norgannon events and removed wrong spawns. (#1190)
 20210510145517	d9c40e003	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Rename beast family to pet family.
 20210511071107	2d2467c3b	no clear signal	unknown (nothing testable)	not ported: no effect here (already applied or not applicable)	Fix wrong quest id for A Donation of Wool.
 20210511214730	1e6883920	no clear signal	unknown (nothing testable)	not ported: only affects older patches	Set trap of Campfire to the same patch_min as the Campfire itself. (#1191)
@@ -303,7 +303,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20210526125003	4f50efa9c	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Add missing Copper Vein (103713) spawns.
 20210527142102	ae3882e13	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Add missing Gold Vein (1734) spawns.
 20210528111136	2de058e82	no clear signal	unknown (nothing testable)	not ported: no effect here (already applied or not applicable)	Triggered dot aura by Wyvern Sting should be a debuff.
-20210528134425	ac5707309	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Fix issues with Hurley Blackbreath.
+20210528134425	ac5707309	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_hurley_blackbreath)	Fix issues with Hurley Blackbreath.
 20210529122700	0c2ee9921	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column display_scale1 missing)	Reimplement the Scourge Invasion event. (#1204)
 20210529220751	373845aca	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add Belfry Bat spawns to Hourly Bells event in Brill.
 20210606150715	ab6238243	missing, Turtle never changed the rows	loot	ported (parts Turtle changed left out)	Fix loot for Slimy Bag, Oozing Bag and Scum Covered Bag (#1216)
@@ -333,7 +333,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20210727201033	497505dd3	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column build_min missing)	Rework the Lunar Festival Event (#1289)
 20210728001014	abcff7f07	Turtle changed the rows (probably deliberate)	creature / object templates	open	Correct name of Black Tabby before patch 1.6.
 20210728135018	c9dd85037	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: Turtle changed these rows	Add missing Coral Shark spawns in Swamp of Sorrows coast.
-20210729182310	007a4ac0c	missing, Turtle never changed the rows	creature AI / scripts	ported	Add missing gossip options to Barnil Stonepot.
+20210729182310	007a4ac0c	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (conditions depend on condition 4011, left out of the port)	Add missing gossip options to Barnil Stonepot.
 20210731105804	7f3845228	no clear signal	creature AI / scripts	ported (parts Turtle changed left out: 1)	Add Correct Gossip to Lights Hope Creatures (#1293)
 20210731173049	5e3b67bc2	missing, Turtle never changed the rows	creature AI / scripts	ported	Add an extra point in Kaya Flathoof's path.
 20210804212019	cdda3be02	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: no effect here (already applied or not applicable)	Correct Respawn Times For Firecrackers (#1298)
@@ -352,7 +352,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20210917103954	5d32d1f79	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Scarlet Monastery: convert script texts to broadcast texts (#1337)
 20210922073106	4cd0d0e62	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Razorfren Kraul: convert script texts to broadcast texts (#1342)
 20210924124944	2df781b12	missing, Turtle never changed the rows	creature AI / scripts	not ported: spawn GUID differs	Add completion script for quest Proof of Deed.
-20210926210111	b2fc78b00	missing, Turtle never changed the rows	vendors / trainers / gossip	ported (parts Turtle changed left out)	Love is in the Air Event Fixes (#1346)
+20210926210111	b2fc78b00	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (gossip options need scripts and conditions left out of the port)	Love is in the Air Event Fixes (#1346)
 20210926224902	21810b543	Turtle changed the rows (probably deliberate)	quests	open	Midsummer Event Fixes (#1347)
 20210928112546	e3233aa5d	missing, Turtle never changed the rows	creature AI / scripts	ported	Prevent abuse of valves for quest Samophlange.
 20210930152846	9ff529072	missing, Turtle never changed the rows	creature / object templates	ported	Remove gossip npc flag from Nijel's Point Guard. (#1350)
@@ -366,8 +366,8 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20211108094830	2f58b8ccf	missing, Turtle never changed the rows	vendors / trainers / gossip	ported	Correct gossip menu ids for dungeon options on innkeepers.
 20211115162219	0550df8ac	missing, Turtle never changed the rows	quests	ported (parts Turtle changed left out)	Misc Quest Fixes (#1385)
 20211115170041	106ee309d	missing, Turtle never changed the rows	quests	ported (parts Turtle changed left out)	Misc Class Quest Fixes (#1386)
-20211121202813	cb5c6020d	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add Gossips to Cyrus Therepentous (#1394)
-20211122153748	3e1fb9071	missing, Turtle never changed the rows	vendors / trainers / gossip	ported	Update Rogue Trainer Gossips (#1398)
+20211121202813	cb5c6020d	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (gossip menu 1841 was left out of the port)	Add Gossips to Cyrus Therepentous (#1394)
+20211122153748	3e1fb9071	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (rogue trainer gossip needs conditions and scripts left out of the port)	Update Rogue Trainer Gossips (#1398)
 20211122154054	4408431e3	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Rename Some Pool Templates (#1399)
 20211127183758	cb181e95e	missing, Turtle never changed the rows	creature AI / scripts	ported	Add Gossip and Scripts to Menara Voidrender and Acolytes (#1402)
 20211128142321	9411167b3	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Update Shahram auras and remove unused scripts (#1403)
@@ -389,10 +389,10 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20211213161559	55fc8cf8b	missing, Turtle never changed the rows	creature AI / scripts	ported	Add completion scripts to several parts of the Wharfmaster Dizzywig quest chain.
 20211215111415	817e6c9e7	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Add some missing quest related gameobjects.
 20211215120837	e2b6ff136	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Fix small db issues.
-20211217113644	f20750ec5	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add new script for quest Suntara Stones.
+20211217113644	f20750ec5	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_dorius_stonetender)	Add new script for quest Suntara Stones.
 20211220103618	797d40498	Turtle changed the rows (probably deliberate)	creature AI / scripts	open	Define all faction flags and rework call for help checks.
 20211221230700	874a7022a	Turtle changed the rows (probably deliberate)	quests	open	Add missing scourge invasion quests.
-20211224160948	3a462102a	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	New script for Sethir the Ancient.
+20211224160948	3a462102a	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_sethir)	New script for Sethir the Ancient.
 20211228210943	40f4623d7	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column build_min missing)	Add Orb of Command Gossip (#1427)
 20211230201500	65a48d0c8	missing, Turtle never changed the rows	loot	ported	Correct some item drop chances (#1432)
 20220102173737	fda9c0fb3	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Add patch to game_event_creature_data table.
@@ -436,7 +436,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20220613183352	9021c5184	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (table structure change)	Add all missing creature templates.
 20220616131654	8b921a2c6	missing, Turtle never changed the rows	creature / object templates	ported	Correct levels of some creatures.
 20220617125040	0b489cb6f	no clear signal	creature / object templates	not ported: Turtle changed these rows	Corrections for spell Haunting Spirits and Haunting Phantoms (#1528)
-20220624163458	00653cd0e	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Update Heart of Hakkar Event (#1531)
+20220624163458	00653cd0e	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_servant_of_the_hand)	Update Heart of Hakkar Event (#1531)
 20220624171555	bb2f6a738	missing, Turtle never changed the rows	quests	ported	Fix quest reward text for The Balance of Light and Shadow (#1532)
 20220629062443	da31ec50e	missing, Turtle never changed the rows	creature / object templates	not ported: schema differs (table missing: creature_classlevelstats)	Correct stats for many mobs.
 20220629204830	8834103e2	missing, Turtle never changed the rows	creature / object templates	ported (parts Turtle changed left out)	Correct attack speeds for all creatures.
@@ -465,7 +465,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20220826104820	2306aaa90	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Remove unused tbc script (#1581)
 20220826172845	433e08ff2	no clear signal	unknown (nothing testable)	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Ore Respawn Part 5 (Add Chance) (#1583)
 20220826180318	0bb979263	missing, Turtle never changed the rows	loot	ported	Fix drop chances for Essence of the Elements (#1587)
-20220826220326	e0f235152	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add Deathknight Darkreaver Boss Event.
+20220826220326	e0f235152	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (event script targets gameobject 300144, which Turtle does not have)	Add Deathknight Darkreaver Boss Event.
 20220826221137	4bad03925	missing, Turtle never changed the rows	quests	not ported: Turtle changed these rows	Assign correct patch to some gameobjects.
 20220829174011	dda65c5a3	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Ore Respawn Part 6 (Final Tidy and Additions) (#1591)
 20220902160533	a253697ab	missing, Turtle never changed the rows	creature AI / scripts	not ported: deletes pools 2000-2061 that Turtle uses for Un'Goro power crystals	Misc DB Fixes (#1600)
@@ -488,7 +488,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20220924032106	069e48899	missing, Turtle never changed the rows	other	not ported: schema differs (column build_min missing)	Add The Fungal Vale to CG Tower GY. (#1636)
 20220925023354	87120b7bf	missing, Turtle never changed the rows	other	not ported: schema differs (table structure change)	Fix patch for graveyards. (#1637)
 20220925104959	0d59312bc	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Correct warlock pet damage.
-20220925222431	e17686230	missing, Turtle never changed the rows	other	ported	Correct Starting Area Graveyards  (#1640)
+20220925222431	e17686230	missing, Turtle never changed the rows	other	not ported: reverted in 20261206120400 (graveyard links point at subzones, which Tortoise skips)	Correct Starting Area Graveyards  (#1640)
 20221002141408	8fff5f082	missing, Turtle never changed the rows	loot	not ported: schema differs (table structure change)	Move AV player loot to db.
 20221010170223	e507698aa	Turtle changed the rows (probably deliberate)	loot	open	Add skinning loot to Ishamuhale.
 20221013041810	6135040f8	no clear signal	unknown (nothing testable)	not ported: schema differs (column missing)	Correct how Enrage armor reduction works.
@@ -523,11 +523,11 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20230125042234	d32f0d4a6	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (table structure change)	Mass update creature spawns positions.
 20230126005801	5611b7c82	no clear signal	unknown (nothing testable)	not ported: schema differs (column display_scale1 missing)	Shade of Jin'do was not undead before patch 1.9.
 20230203175856	9aab8cd3b	missing, Turtle never changed the rows	quests	ported (parts Turtle changed left out)	Fixed AV Quests Reputation Value & XP Value for Alliance (#1795)
-20230203200739	04b61aa7b	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Sunken Temple: Rework Atal'ai Statue Event (#1768)
+20230203200739	04b61aa7b	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script go_atalai_light)	Sunken Temple: Rework Atal'ai Statue Event (#1768)
 20230210082850	4cf93a964	missing, Turtle never changed the rows	creature / object templates	not ported: schema differs (column damage_variance missing)	Correct stats of mechs.
 20230212105054	24584a1fe	missing, Turtle never changed the rows	creature / object templates	not ported: schema differs (column patch missing)	Correct more creature stats.
-20230212171042	529e214c4	missing, Turtle never changed the rows	vendors / trainers / gossip	ported (parts Turtle changed left out)	Correct some gossip menus.
-20230214215859	125798d6a	missing, Turtle never changed the rows	creature AI / scripts	ported	New script for quest The Attack.
+20230212171042	529e214c4	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (gossip menu 9581 options were left out (Turtle differs))	Correct some gossip menus.
+20230214215859	125798d6a	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_lord_gregor_lescovar)	New script for quest The Attack.
 20230215211451	9cab8f1eb	missing, Turtle never changed the rows	loot	ported (parts Turtle changed left out)	Add some missing loot to creatures.
 20230219162125	be70f8ea6	missing, Turtle never changed the rows	creature / object templates	not ported: schema differs (column damage_variance missing)	Correct stats of some humanoids in Kalimdor.
 20230311035924	f8a50e33e	no clear signal	unknown (nothing testable)	not ported: no effect here (already applied or not applicable)	Add enslave immunity to several demons.
@@ -535,7 +535,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20230314050619	192f63e7f	no clear signal	spawns / waypoints / pools	ported	Add better waypoints for some mobs in Desolace.
 20230314075852	c117ceaff	no clear signal	unknown (nothing testable)	not ported: schema differs (column missing)	Correct stats of a few humanoids.
 20230314125943	cbb7973b4	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (column id5 missing)	Correct more creature spawn positions.
-20230315053727	9d1ff9f03	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Remove some custom creatures.
+20230315053727	9d1ff9f03	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (removes custom creatures and scripts Turtle still uses (988001-988006))	Remove some custom creatures.
 20230316080310	989c091dc	missing, Turtle never changed the rows	creature AI / scripts	not ported: deletes custom creature 533004 that Turtle spawns (Faerlina RP)	Remove more custom creatures.
 20230317123807	dd44f75f3	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Fix ore and herbs in wrong pools.
 20230317152851	365b4bfbe	Turtle changed the rows (probably deliberate)	texts / locales	open	Add notification for warned accounts.
@@ -552,7 +552,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20230326121617	57522d099	missing, Turtle never changed the rows	creature AI / scripts	ported	Fix and convert Mother Smolderweb encounter to DB (#1743)
 20230326192729	5638b6f7d	missing, Turtle never changed the rows	texts / locales	ported	Fix battleground texts before 1.7.
 20230401151048	cecbc0fc9	Turtle changed the rows (probably deliberate)	texts / locales	open	Add some spanish page text locales.
-20230401162635	7479d3254	missing, Turtle never changed the rows	quests	ported (parts Turtle changed left out)	Add some missing unobtainable quests.
+20230401162635	7479d3254	missing, Turtle never changed the rows	quests	not ported: reverted in 20261206120400 (quest 7961 needs creature 14886, which Turtle does not have)	Add some missing unobtainable quests.
 20230402213744	00e7c554a	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Use broadcast texts in Stinky's Escape script (#1859)
 20230409184557	a01171d0b	Turtle changed the rows (probably deliberate)	creature AI / scripts	open	Mass corrections to quest data.
 20230417213718	3ba4182e4	missing, Turtle never changed the rows	creature / object templates	ported	Correct factions for multiple creatures.
@@ -692,7 +692,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20230713165825	755436251	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool and Add Missing Dungeon Mining Nodes (#2072)
 20230713185937	e78caa8a0	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Large Iron Bound Chest / Large Solid Chest - Shadowfang Keep (#2073)
 20230713194546	82612692f	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Wailing Caverns / Deadmines - Large Battered Chest (#2074)
-20230713204556	c4ee2afb8	missing, Turtle never changed the rows	vendors / trainers / gossip	ported (parts Turtle changed left out)	Remove trainer list from some npcs.
+20230713204556	c4ee2afb8	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (removes trainer flags from NPCs Turtle still uses as trainers)	Remove trainer list from some npcs.
 20230714152456	cce4cdb50	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Large Iron Bound Chest / Large Solid Chest - Razorfen Kraul (#2076)
 20230714152637	36bf7c985	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Large Iron Bound Chest / Large Solid Chest - Blackfathom Deeps (#2077)
 20230714152803	ee5202bca	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Large Mithril Bound Chest / Large Darkwood Chest (#2078)
@@ -710,7 +710,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20230718054709	2ed34467b	missing, Turtle never changed the rows	spawns / waypoints / pools	ported	Remove Empty Pool_Pools (#2100)
 20230726004747	13638b66f	missing, Turtle never changed the rows	creature AI / scripts	ported	Remove run script from Baron Geddon and assign extra flag.
 20230726131045	ff6db02ad	missing, Turtle never changed the rows	spells	not ported: schema differs (column build_min missing)	Fix threat values of warrior abilities (#2119)
-20230726202837	4835f619d	missing, Turtle never changed the rows	spawns / waypoints / pools	ported (parts Turtle changed left out)	Add cyclic movement generator.
+20230726202837	4835f619d	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: reverted in 20261206120400 (uses the cyclic movement generator Tortoise lacks)	Add cyclic movement generator.
 20230728051958	6306d2366	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (table structure change)	Implement waypoint sub path.
 20230729130435	3cdffb8dd	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: replaces spawns Turtle already has under the same GUIDs	Add Correct Spawns and Patrols - Dire Maul Entrance (#2140)
 20230729171655	b6eef3471	missing, Turtle never changed the rows	quests	not ported: Turtle changed these rows	More Misc Object Updates (#2141)
@@ -820,12 +820,12 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20240413200335	4d54c3d76	no clear signal	creature AI / scripts	not ported: schema differs (column BreadcrumbForQuestId missing)	Implement changes to Araj the Summoner in 1.7.
 20240414162402	13057b93b	Turtle changed the rows (probably deliberate)	quests	open	Implement remaining changes from 1.7 patch notes.
 20240424032507	48129a59c	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column display_scale1 missing)	Fix many startup errors.
-20240424220555	52fcf37fa	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Improvements to Stitches script.
+20240424220555	52fcf37fa	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_lord_ello_ebonlocke)	Improvements to Stitches script.
 20240428090619	c29351982	no clear signal	unknown (nothing testable)	not ported: flag values mean something else in Tortoise	Some changes to combat related flags.
 20240430043145	baff3fa80	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Correct position of some gameobjects.
 20240504222324	2c84b4d9f	Turtle changed the rows (probably deliberate)	spells	open	Fix Detect Magic to have one debuff per caster. (#2609)
 20240513185626	58422740d	no clear signal	creature AI / scripts	not ported: Turtle changed these rows	Fix Pyrewood Ambush not being completed if npc gets killing blow.
-20240527204002	5bbbeeaa9	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Rework Ashbringer event in Scarlet Monastery (#2627)
+20240527204002	5bbbeeaa9	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (changes scripted_areatrigger/scripted_event_id)	Rework Ashbringer event in Scarlet Monastery (#2627)
 20240602222638	b54215a49	missing, Turtle never changed the rows	creature / object templates	ported	Remove custom spells from Broken Tooth.
 20240611051049	17ed98cda	Turtle changed the rows (probably deliberate)	texts / locales	open	Add new movement checks.
 20240617090632	ea4000f6c	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column build_min missing)	Fix Widow's Embrace not hitting Grand Widow Faerlina.
@@ -833,7 +833,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20240617091747	6071de645	no clear signal	loot	ported (parts Turtle changed left out: 15)	Add missing skinning loot to various creatures.
 20240617175949	0a74badc4	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column build_min missing)	Define targets for Spectral Tutor's Image Projection aoe leech.
 20240619170801	96cf9c5c5	Turtle changed the rows (probably deliberate)	spawns / waypoints / pools	open	Correct spawn position and waypoints for Andorov.
-20240620215210	d7dd2e83a	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Correct NPCs in the mountain between Elwynn and Burning Steppes. (#2676)
+20240620215210	d7dd2e83a	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (condition uses a creature guid Turtle does not have)	Correct NPCs in the mountain between Elwynn and Burning Steppes. (#2676)
 20240623033029	450073cc5	missing, Turtle never changed the rows	creature AI / scripts	not ported: Edge of Madness rework deletes objects 987654-987657 that Turtle uses	Correct Edge of Madness summon event. (#2684)
 20240623045909	964dd21ca	missing, Turtle never changed the rows	spawns / waypoints / pools	ported	Fix patch for several spawns in Silithus. (#2685)
 20240623222319	47b4f6735	missing, Turtle never changed the rows	creature AI / scripts	not ported: spell IDs differ	Fixes for Spirit of Redemption.
@@ -870,7 +870,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20241117085946	c83bae300	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Correct factions for some creatures.
 20241117181938	1d336abc0	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Add spell scripting system.
 20241117202208	8ae2cca85	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Rewrite Golemagg and fix 'Golemagg's Trust' (#2835)
-20241118130644	078340651	missing, Turtle never changed the rows	vendors / trainers / gossip	ported	Add items to resist gear vendor.
+20241118130644	078340651	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (vendor 12516 does not exist in Turtle)	Add items to resist gear vendor.
 20241128134921	dac3984bf	missing, Turtle never changed the rows	creature AI / scripts	ported	Razzashi Serpent should not put itself to sleep.
 20241129002320	df5fc2fc3	missing, Turtle never changed the rows	creature AI / scripts	not ported: nothing left after filtering (nodes, pools, Turtle-deleted spawns)	Respawn the Flames of Retribution.
 20241203184305	972f9dd23	missing, Turtle never changed the rows	creature AI / scripts	ported	Fix infinite Crimson Hammersmiths exploit.
@@ -927,8 +927,8 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20250214155403	d2b20f8b3	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Add Missing Iron Deposits (credit cmangos) (#2906)
 20250215205936	e00e80b49	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Add Missing Mithril Deposits (credit cmangos) (#2908)
 20250216202539	a93f781b0	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool Mining Nodes in Caves (#2909)
-20250217020809	096197f50	missing, Turtle never changed the rows	spells	ported	Add aura script for Five Fat Finger Exploding Heart Technique.
-20250217023224	01ac01753	missing, Turtle never changed the rows	spells	ported	Add aura script for Curse of the Bleakheart.
+20250217020809	096197f50	missing, Turtle never changed the rows	spells	not ported: reverted in 20261206120400 (needs C++ script spell_five_fat_finger_exploding_heart_technique that Tortoise lacks)	Add aura script for Five Fat Finger Exploding Heart Technique.
+20250217023224	01ac01753	missing, Turtle never changed the rows	spells	not ported: reverted in 20261206120400 (needs C++ script spell_curse_of_bleakheart that Tortoise lacks)	Add aura script for Curse of the Bleakheart.
 20250217053135	1e4a1827c	no clear signal	unknown (nothing testable)	not ported: schema differs (column build missing)	Move Wyvern Sting handler to aura script.
 20250217072022	a270a28f4	missing, Turtle never changed the rows	spells	not ported: Turtle changed these rows	Convert more spells to use new aura script system (#2910)
 20250217204205	6edfaf6f3	missing, Turtle never changed the rows	spawns / waypoints / pools	ported	Correct Horde Guard waypoints. (#2911)
@@ -947,7 +947,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20250303170125	ec6aad3b1	Turtle changed the rows (probably deliberate)	spells	open	Unsummon pet when using the Tonk Control Console. (#2948)
 20250304201128	01f42090d	no clear signal	texts / locales	ported	Add missing Silithus PvP Event texts.
 20250305192552	9c12b3afe	Turtle changed the rows (probably deliberate)	spells	open	Add more spell scripts for class spells.
-20250307204042	a2d80095c	missing, Turtle never changed the rows	vendors / trainers / gossip	ported	Misc. DB fixes (#2953)
+20250307204042	a2d80095c	missing, Turtle never changed the rows	vendors / trainers / gossip	not ported: reverted in 20261206120400 (condition 4130 depends on a condition left out of the port)	Misc. DB fixes (#2953)
 20250308172541	c013a9500	no clear signal	unknown (nothing testable)	not ported: schema differs (column build missing)	Check Item Level for Heavy Armor Kit after Patch 1.7 (#2954)
 20250310183859	75a777819	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Update scripts to use broadcast_text
 20250310213622	dca192782	missing, Turtle never changed the rows	creature AI / scripts	not ported: Turtle changed these rows	Add enums and update hardcoded script texts
@@ -1033,7 +1033,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20250908093740	e03158f12	Turtle changed the rows (probably deliberate)	other	open	Fixes for item data based on cache from 1.8.
 20250908170152	fa4a08570	Turtle changed the rows (probably deliberate)	other	open	Fixes for item data based on cache from 1.7.
 20251006213318	888e41fd4	Turtle changed the rows (probably deliberate)	other	open	Fixes for item data based on cache from 1.2.
-20251006231602	2373eb434	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add missing gossip to Rabine Saturna.
+20251006231602	2373eb434	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (gossip condition 2557 has a different condition type in Tortoise)	Add missing gossip to Rabine Saturna.
 20251010160233	2b8103a39	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Add missing icon field to gameobject template.
 20251010162006	a1f0a10aa	Turtle changed the rows (probably deliberate)	creature / object templates	open	GameObject data fields should be signed.
 20251012011416	5afaae404	missing, Turtle never changed the rows	creature AI / scripts	ported	Add missing completion script for quest The Star, the Hand and the Heart.
@@ -1054,7 +1054,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20251118094735	ef01b10c2	missing, Turtle never changed the rows	texts / locales	ported	Remove leftover locale for deleted gameobject. (#3148)
 20251129122735	c760ea15c	Turtle changed the rows (probably deliberate)	creature / object templates	open	Fix factions of some mobs in early patches.
 20251204093126	f14d11026	Turtle changed the rows (probably deliberate)	spawns / waypoints / pools	open	Correct respawn time of many mobs.
-20251204140338	aef3aa4e8	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Yetis should flee at low health before 1.3.
+20251204140338	aef3aa4e8	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (condition type 24 (WOW_PATCH) means CONTENT_PHASE in Tortoise: yetis would always flee)	Yetis should flee at low health before 1.3.
 20251205095231	022926884	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Add missing spawn points for Jailor Borhuin.
 20251205101456	37783c8d8	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Add missing spawn points for Baron Vardus.
 20251205104239	b0658631e	missing, Turtle never changed the rows	spawns / waypoints / pools	ported (parts Turtle changed left out)	Corrections to Strahnbrad spawns.
@@ -1072,7 +1072,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20251224091422	dc3efdcff	missing, Turtle never changed the rows	creature AI / scripts	not ported: schema differs (column BreadcrumbForQuestId missing)	Misc DB Fixes (#3175)
 20251226201431	fc8c63108	missing, Turtle never changed the rows	spells	ported	Fix Void Bolt used by Kazzak.
 20251226201935	c271c9b12	missing, Turtle never changed the rows	creature / object templates	ported	Dark Iron Land Mines should not move.
-20251227011307	c6ee13375	missing, Turtle never changed the rows	creature AI / scripts	ported	Move Magmadar script to database.
+20251227011307	c6ee13375	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script boss_magmadar)	Move Magmadar script to database.
 20251227013205	eb2124617	missing, Turtle never changed the rows	spells	ported	Remove obsolete hacks to Furious Howl.
 20251227015702	e52575e76	no clear signal	creature AI / scripts	ported	Fix Guard Slip'kik not buffing players when frozen.
 20251227092730	725423b9e	Turtle changed the rows (probably deliberate)	spells	open	Convert Nefarian class call logic to spell scripts. (#3180)
@@ -1130,7 +1130,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20260403142051	a921c91b2	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool EPL Mithril (credit cmangos) (#3325)
 20260404062816	28acb5b43	missing, Turtle never changed the rows	other	ported	Add missing on kill reputation to mobs.
 20260404085149	34b2c6646	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool EPL Thorium (credit cmangos) (#3328)
-20260405055556	e70ef6753	missing, Turtle never changed the rows	creature AI / scripts	ported	Cleanup AV scripts.
+20260405055556	e70ef6753	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script AV_dismount)	Cleanup AV scripts.
 20260405070628	4f2769905	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool Blaste Lands Small Thorium (cmangos) (#3331)
 20260405082412	4b132379b	no clear signal	unknown (nothing testable)	ported	Prevent Shadowfang Keep escort delay race condition. (#3333)
 20260405083544	397702431	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: gathering nodes (herbs, ore, fishing) are left to Turtle	Pool Swamp of Sorrows Iron (credit cmangos) (#3332)
@@ -1153,7 +1153,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20260426065508	d0808ba41	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: replaces spawns Turtle already has under the same GUIDs	Add Ashenvale Creature Waypoints (credit cmangos) (#3379)
 20260505180600	8d98375e1	missing, Turtle never changed the rows	creature AI / scripts	ported	Add conditions to Eva Sarkhoff gossip and quest.
 20260508133031	e13390f63	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: spawn GUID differs	Pool Wetlands Grave Moss (#3399)
-20260508224449	414e936d3	missing, Turtle never changed the rows	creature AI / scripts	ported	New script for quest Missing In Action.
+20260508224449	414e936d3	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_corporal_keeshan)	New script for quest Missing In Action.
 20260514000111	015a11058	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Changes to spell_threat table.
 20260518063443	0c09dae58	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (column path_id missing)	Fix order of waypoints for Mountaineer Kalmir.
 20260519041719	caa388760	Turtle changed the rows (probably deliberate)	other	open	Special bags can't be placed inside each other.
@@ -1187,7 +1187,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20260629001237	b0c82f425	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: replaces spawns Turtle already has under the same GUIDs	Delete many unused gameobjects.
 20260629145808	8be68dadc	no clear signal	loot	not ported: Turtle has its own Gordok Tribute objects	Remove duplicate Gordok Tribute chests.
 20260629164032	ee963a63a	Turtle changed the rows (probably deliberate)	spawns / waypoints / pools	open	Fix DB Errors (#3470)
-20260630150526	b40576ba5	missing, Turtle never changed the rows	spells	ported	Breath of Fire should have a chance to trigger.
+20260630150526	b40576ba5	missing, Turtle never changed the rows	spells	not ported: reverted in 20261206120400 (needs C++ script spell_holiday_breath_of_fire_conditional that Tortoise lacks)	Breath of Fire should have a chance to trigger.
 20260703210621	2c8df6bb4	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Fix crit per agility rates.
 20260711022757	d8a163621	no clear signal	unknown (nothing testable)	not ported: schema differs (table structure change)	Fix dodge per agility rates.
 20260711025640	ce5a1a267	no clear signal	unknown (nothing testable)	not ported: schema differs (table missing: player_dodge_per_agility, player_crit_per_agility)	Add missing rates for crit and dodge.
@@ -1212,7 +1212,7 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20260731074614	810fef8f2	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: replaces spawns Turtle already has under the same GUIDs	Respawn Jadefire Run (#3515)
 20260801035152	2d0928bd9	missing, Turtle never changed the rows	spells	ported	Fix Obsidian Destroyer's Drain Mana. (#3518)
 20260810140059	d92328256	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out: 1)	Move injured friendly heals from EventAI to spell list.
-20260812163844	1246926c8	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Add script for Raze during Shadoweaver quest.
+20260812163844	1246926c8	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (gossip script uses command 93, which means TAKE_MONEY in Tortoise)	Add script for Raze during Shadoweaver quest.
 20260816021552	45f7ae71c	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (column static_flags1 missing)	Add forgotten Call of Air NPCs in Thousand Needles. (#3528)
 20260816040508	03e04b287	missing, Turtle never changed the rows	creature AI / scripts	ported	Correct Black Guard Swordsmith position. (#3529)
 20260816045238	de0d7bc1f	missing, Turtle never changed the rows	creature AI / scripts	not ported: spawn GUID differs	Add missing Postbox Parcel in Crusaders' Square, Stratholme. (#3530)
@@ -1225,16 +1225,16 @@ migration	vmangos_commit	analysis	category	port_status	subject
 20260821211432	5cccb8311	Turtle changed the rows (probably deliberate)	creature / object templates	open	Restore old names for some mobs.
 20260822042038	406e8a502	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (column path_id missing)	Cleanup broken creature groups.
 20260823080903	8ecf23829	Turtle changed the rows (probably deliberate)	creature AI / scripts	open	Pool Badlands Mithril (credit cmangos) (#3540)
-20260826000552	e5f3fd09e	missing, Turtle never changed the rows	creature AI / scripts	ported	Fix Uldaman altars.
+20260826000552	e5f3fd09e	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (changes scripted_areatrigger/scripted_event_id)	Fix Uldaman altars.
 20260831075604	ab75ee665	missing, Turtle never changed the rows	creature AI / scripts	ported	Add aggro text for Warbringer Construct (#3547)
-20260831185741	dc3f14769	missing, Turtle never changed the rows	creature / object templates	ported	Fix Snowfall Banner.
+20260831185741	dc3f14769	missing, Turtle never changed the rows	creature / object templates	not ported: reverted in 20261206120400 (needs C++ script spell_battleground_banner_trigger that Tortoise lacks)	Fix Snowfall Banner.
 20260901061322	ba0a24e89	missing, Turtle never changed the rows	creature AI / scripts	ported	Add aggro text for Khan Hratha (#3549)
 20260901065601	a35242b33	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	Cleanup unused scripts and assign EventAI to mobs that should use it.
 20260902184219	7ff0d5faf	no clear signal	creature AI / scripts	not ported: spawn GUID differs	Fix Pyroguard Emberseer event failure condition.
-20260903140414	25fac6b48	missing, Turtle never changed the rows	creature AI / scripts	ported (parts Turtle changed left out)	New script for quest Mist.
+20260903140414	25fac6b48	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (drops C++ script npc_mist)	New script for quest Mist.
 20260903174817	e13afe5b5	missing, Turtle never changed the rows	loot	not ported: schema differs (column icon missing)	Add gameobject template for Pillaclencher's Ornate Pillow.
 20260903180950	9d28d2848	missing, Turtle never changed the rows	creature / object templates	not ported: schema differs (column icon missing)	Add remaining missing gameobjects summoned by spells.
 20260903191533	3dc139c5d	missing, Turtle never changed the rows	spawns / waypoints / pools	not ported: schema differs (column icon missing)	Add all missing server side trap templates.
 20260904111141	b7a6ef7ea	no clear signal	unknown (nothing testable)	not ported: no effect here (already applied or not applicable)	Correct gossip option texts for Felwood cleansed plants (#3553)
 20260905123121	92e1a69c6	missing, Turtle never changed the rows	loot	not ported: schema differs (column icon missing)	Add more missing gameobjects.
-20260913120518	464179081	missing, Turtle never changed the rows	creature AI / scripts	ported	Fix AQ20 Kurinnaxx, Obsidian Destroyer, Moam and AQ40 Obsidian Eradicator. (#3563)
+20260913120518	464179081	missing, Turtle never changed the rows	creature AI / scripts	not ported: reverted in 20261206120400 (needs C++ script spell_moam_summon_mana_fiends that Tortoise lacks)	Fix AQ20 Kurinnaxx, Obsidian Destroyer, Moam and AQ40 Obsidian Eradicator. (#3563)
