@@ -665,6 +665,14 @@ void GameObject::Update(uint32 update_diff, uint32 /*p_time*/)
                     }
                     break;
                 }
+                case GAMEOBJECT_TYPE_CHEST:
+                {
+                    // partially looted chest: despawn 5 min after opening (VMaNGOS 8dc3d4541);
+                    // Deactivate() uses the same timer for its own purpose
+                    if (!m_bTemporaryNonInteracted && m_cooldownTime > 0 && m_cooldownTime < time(nullptr))
+                        SetLootState(GO_JUST_DEACTIVATED);
+                    break;
+                }
                 default:
                     break;
             }
@@ -1575,8 +1583,9 @@ void GameObject::Use(Unit* user)
                 Cell::VisitAllObjects(this, searcher, 10.0f);
                 for (Unit* attacker : targets)
                 {
-                    if (!attacker->IsInCombat() && attacker->IsValidAttackTarget(user) &&
-                        attacker->IsWithinLOSInMap(user) && attacker->AI())
+                    // sapped or stunned mobs do not notice the chest being opened (VMaNGOS 033b4dca0)
+                    if (!attacker->IsInCombat() && !attacker->HasUnitState(UNIT_STAT_CAN_NOT_REACT_OR_LOST_CONTROL) &&
+                        attacker->IsValidAttackTarget(user) && attacker->IsWithinLOSInMap(user) && attacker->AI())
                         attacker->AI()->AttackStart(user);
                 }
             }
@@ -2359,6 +2368,9 @@ bool GameObject::PlayerCanUse(Player* pPlayer)
 
 void GameObject::SetLootState(LootState state)
 {
+    if (state == GO_JUST_DEACTIVATED && GetGoType() == GAMEOBJECT_TYPE_CHEST)
+        m_cooldownTime = 0;
+
     m_lootState = state;
 #ifdef ENABLE_ELUNA
     if (Eluna* e = GetEluna())

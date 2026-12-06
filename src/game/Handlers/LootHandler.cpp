@@ -589,8 +589,14 @@ void WorldSession::DoLootRelease(ObjectGuid lguid)
                 loot->clear();
             }
             else
+            {
                 // not fully looted object
                 go->SetLootState(GO_ACTIVATED);
+
+                // respawn partially looted chests 5 mins after being opened (VMaNGOS 8dc3d4541)
+                if (go->GetGoType() == GAMEOBJECT_TYPE_CHEST)
+                    go->SetCooldownTime(time(nullptr) + 5 * MINUTE);
+            }
             break;
         }
         case HIGHGUID_CORPSE:                               // ONLY remove insignia at BG
