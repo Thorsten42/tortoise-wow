@@ -1114,6 +1114,37 @@ bool AuthSocket::_HandleReconnectChallenge()
         return false;
     }
 
+    // Same checks as a full logon challenge (ip ban, account ban, IP lock): the key cache
+    // outlives a ban. The client cannot show an error at this step, so just close; it then
+    // falls back to a full logon, which reports the reason. (VMaNGOS 3c66e9056)
+    {
+        std::string address = get_remote_address();
+        LoginDatabase.escape_string(address);
+        std::unique_ptr<QueryResult> checks(LoginDatabase.PQuery("SELECT a.locked, a.last_ip, "
+            "(SELECT COUNT(*) FROM ip_banned WHERE ip = '%s' AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP())), "
+            "(SELECT COUNT(*) FROM account_banned WHERE id = a.id AND active = 1 AND (unbandate > UNIX_TIMESTAMP() OR unbandate = bandate)) "
+            "FROM account a WHERE a.id = %u", address.c_str(), itr->second.second));
+        if (!checks)
+        {
+            close_connection();
+            return false;
+        }
+        Field* fields = checks->Fetch();
+        if (fields[2].GetUInt64() || fields[3].GetUInt64())
+        {
+            BASIC_LOG("[ReconnectChallenge] Banned %s '%s' tries to reconnect!", fields[2].GetUInt64() ? "ip" : "account",
+                fields[2].GetUInt64() ? get_remote_address().c_str() : _login.c_str());
+            close_connection();
+            return false;
+        }
+        if ((fields[0].GetUInt32() & IP_LOCK) && fields[1].GetCppString() != get_remote_address())
+        {
+            BASIC_LOG("[ReconnectChallenge] Account '%s' is locked to another ip, reconnect from '%s' refused!", _login.c_str(), get_remote_address().c_str());
+            close_connection();
+            return false;
+        }
+    }
+
     K.SetHexStr (itr->second.first.c_str());
     _accountId = itr->second.second;
 
