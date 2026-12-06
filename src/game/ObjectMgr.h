@@ -22,6 +22,7 @@
 
 #include "World.h"
 #include "Common.h"
+#include <shared_mutex>
 #include "Log.h"
 #include "Object.h"
 #include "Bag.h"
@@ -1285,13 +1286,18 @@ class ObjectMgr
         }
 
         // global grid objects state (static DB spawns, global spawn mods from gameevent system)
-        CellObjectGuids const& GetCellObjectGuids(uint16 mapid, uint32 cell_id)
+        // caller must hold GetCellLoadingObjectsMutex() (shared) while using the result
+        CellObjectGuids const* GetCellObjectGuids(uint16 mapid, uint32 cell_id) const
         {
-            std::unique_lock<std::mutex> lock(m_MapObjectGuids_lock);
-            CellObjectGuids const& guids = m_MapObjectGuids[mapid][cell_id];
-            return guids;
+            auto mapItr = m_MapObjectGuids.find(mapid);
+            if (mapItr == m_MapObjectGuids.end())
+                return nullptr;
+            auto cellItr = mapItr->second.find(cell_id);
+            if (cellItr == mapItr->second.end())
+                return nullptr;
+            return &cellItr->second;
         }
-        std::mutex& GetCellLoadingObjectsMutex() // TODO: Mutex per cell?
+        std::shared_timed_mutex& GetCellLoadingObjectsMutex() // TODO: Mutex per cell?
         {
             return m_MapObjectGuids_lock;
         }
@@ -1775,7 +1781,7 @@ class ObjectMgr
         HalfNameMap m_PetHalfNameMap1;
 
         MapObjectGuids m_MapObjectGuids;
-        std::mutex m_MapObjectGuids_lock;
+        std::shared_timed_mutex m_MapObjectGuids_lock;
 
         CreatureDataMap m_CreatureDataMap;
         CreatureLocaleMap m_CreatureLocaleMap;
